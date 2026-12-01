@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+
+  /* Headings */
+
+  --text-heading-h3: 20px;
+  --text-heading-h3--line-height: 28px;
+  --text-heading-h3--font-weight: 700;
+  --text-heading-h3--letter-spacing: -0.2px;
+
+  --text-heading-h2: 24px;
+  --text-heading-h2--line-height: 32px;
+  --text-heading-h2--font-weight: 600;
+  --text-heading-h2--letter-spacing: -0.3px;
+
+  --text-body-medium-2: 14px;
+  --text-body-medium-2--line-height: 20px;
+  --text-body-medium-2--font-weight: 400;
+
+  --text-caption: 11px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 700;
+
+  --text-body-large: 16px;
+  --text-body-large--line-height: 24px;
+  --text-body-large--font-weight: 400;
+
+  --text-label-large: 16px;
+  --text-label-large--line-height: 24px;
+  --text-label-large--font-weight: 700;
+  --text-label-large--letter-spacing: 0;
+
+  --text-body-medium: 14px;
+  --text-body-medium--line-height: 20px;
+  --text-body-medium--font-weight: 500;
+
+  --text-label-meduim: 14px;
+  --text-label-meduim--line-height: 20px;
+  --text-label-meduim--font-weight: 600;
+  --text-label-meduim--letter-spacing: 0;
+
+  --text-body-small: 12px;
+  --text-body-small--line-height: 18px;
+  --text-body-small--font-weight: 500;
+  --text-body-small--letter-spacing: 0;
+
+  --text-heading-h1: 30px;
+  --text-heading-h1--line-height: 36px;
+  --text-heading-h1--font-weight: 600;
+  --text-heading-h1--letter-spacing: -0.4px;
+
+  --text-micro: 10px;
+  --text-micro--line-height: 15px;
+  --text-micro--letter-spacing: 0;
+  --text-micro--font-weight: 700;
+
+  --text-micro2: 10px;
+  --text-micro2--line-height: 15px;
+  --text-micro2--letter-spacing: 0;
+  --text-micro2--font-weight: 400;
+
+  --text-heading2-h3: 18px;
+  --text-heading2-h3--line-height: 28px;
+  --text-heading2-h3--font-weight: 600;
+  --text-heading2-h3--letter-spacing: 0;
+
+  --text-label-meduim2: 12px;
+  --text-label-meduim2--line-height: 16px;
+  --text-label-meduim2--letter-spacing: 0;
+  --text-label-meduim2--font-weight: 700;
+
+  --text-caption2: 11px;
+  --text-caption2--line-height: 16px;
+  --text-caption2--letter-spacing: 0;
+  --text-caption2--font-weight: 400;
+
+  --text-micro4: 8px;
+  --text-micro4--line-height: 12px;
+  --text-micro4--letter-spacing: 0;
+  --text-micro4--font-weight: 700;
+
+  --text-body-medium3: 14px;
+  --text-body-medium3--line-height: 20px;
+  --text-body-medium3--font-weight: 500;
+
+  --text-body-small2: 12px;
+  --text-body-small2--line-height: 18px;
+  --text-body-small2--font-weight: 400;
+  --text-body-small2--letter-spacing: 0;
+
+  --text-micro3: 9px;
+  --text-micro3--line-height: 14px;
+  --text-micro3--letter-spacing: 0;
+  --text-micro5--font-weight: 700;
+
+  --text-micro5: 7px;
+  --text-micro5--line-height: 10.5px;
+  --text-micro5--letter-spacing: 0;
+  --text--micro5--font-weight: 700;
+
+  --text-body-display-meduim: 36px;
+  --text-body-display-meduim--line-height: 40px;
+  --text-body-display-meduim--letter-spacing: -0.5px;
+  --text-body--display-meduim--font-weight: 600;
+
+  --text-micro6: 7px;
+  --text-micro6--line-height: 10.5px;
+  --text-micro6--letter-spacing: 0;
+  --text--micro6--font-weight: 400;
+
+
+
+  /* colors */
+  --Primary-Default: #001848;
+  --Background-Default: #ffffff;
+  --Primary-Default-315: #003D9B;
+  --Primary-Default-129: #0052CC;
+  --Background-Default-109: #F9F9FF;
+  --Status-Error: #BA1A1A;
+  --palette-color-001: #434654;
+  --palette-color-002: #D7E2FF;
+  --palette-color-003: #F1F3FF;
+  --Palette-Color-004: #94A3B8;
+  --palette-color-005: #041B3C;
+  --Palette-Color-006: #C3C6D64D;
+  --Palette-Color-007: #737685;
+  --Palette-Color-008: #43465499;
+  --Palette-Color-009: #64748B;
+  --Palette-Color-010: #0000001A;
+  --Palette-Color-011: #434654CC;
+  --Palette-Color-012: #4F5F7B;
+  --Palette-Color-013: #6B7280;
+  --Palette-Color-014: #E0E8FF;
+  --Palette-Color-015: #041B3C66;
+  --Palette-Color-016: #C3C6D61A;
+  --Palette-Color-017: #E8EDFF;
+  --Palette-Color-018: #DAE2FF;
+  --Palette-Color-019: #FFFFFF01;
+  --Palette-Color-020: #004E32;
+  --Palette-Color-021: #C3C6D633;
+  --Palette-Color-022: #FFFFFF;
+  --Primary-Default-28: #001848;
+  --Palette-Color-023: #0F172A;
+  --Palette-Color-024: #F1F3FF4D;
+  --Palette-Color-025: #43465480;
+  --Palette-Color-026: #041B3C99;
+  --Primary-Default-19: #001848;
+  --Palette-Color-027: #51617E;
+  --Palette-Color-028: #43465466;
+  --Palette-Color-029: #0052CC1A;
+  --Palette-Color-030: #FFDAD6;
+  --Status-Success: #006844;
+  --Palette-Color-031: #0052CC33;
+  --Palette-Color-032: #002113;
+  --Palette-Color-033: #93000A;
+  --Palette-Color-034: #FFFFFF;
+  --Palette-Color-035: #73768566;
+  --Palette-Color-036: #434654B2;
+  --Palette-Color-037: #CBD5E1;
+  --Palette-Color-038: #003D9B0D;
+  --Primary-Default-7: #001848;
+  --Status-Success-7: #006844;
+  --Background-Surface: #F0F1F5;
+  --Primary-Default: #001848;
+  --Palette-Color-039: #0068441A;
+  --Palette-Color-040: #C3C6D626;
+  --Palette-Color-041: #C3C6D6;
+  --Palette-Color-042: #73768599;
+  --Palette-Color-043: #FFDAD633;
+  --Status-Success-4: #006844;
+  --Palette-Color-044: #005235;
+  --Palette-Color-045: #C3C6D680;
+  --Palette-Color-046: #020617;
+  --Palette-Color-047: #041B3C4D;
+  --Palette-Color-048: #4F5F7B80;
+  --Palette-Color-049: #003D9B1A;
+  --Palette-Color-050: #BA1A1A1A;
+  --Text-Primary: #222529;
+  --Palette-Color-051: #8C97A7;
+  --Palette-Color-052: #4F5F7B99;
+  --Palette-Color-053: #F1F3FF80;
+  --Palette-Color-054: #82F9BE4D;
+  --Palette-Color-055: #0052351A;
+  --Palette-Color-056: #00523599;
+  --Palette-Color-057: #F9F9FFCC;
+  --Palette-Color-058: #003D9B33;
+  --Palette-Color-059: #FFFFFFB2;
+  --Palette-Color-060: #E0E8FF4D;
+  --Palette-Color-061: #D6E3FF;
+  --Palette-Color-062: #041B3C33;
+  --Palette-Color-063: #C1C1C1;
+  --Palette-Color-064: #FFDAD61A;
+  --Palette-Color-065: #FFFFFF66;
+  --Palette-Color-066: #DAE2FF33;
+  --Background-Default: #FAFAFA;
+  --Palette-Color-067: #F0F0F0;
+  --Palette-Color-068: #E2E8F080;
+  --Palette-Color-069: #003D9B4D;
+  --Palette-Color-070: #091C35;
+  --Palette-Color-071: #E8EDFF80;
+  --Palette-Color-072: #F9F9FF33;
+
+
+}
