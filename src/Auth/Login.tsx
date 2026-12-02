@@ -1,0 +1,168 @@
+
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import {
+    loginSchema,
+    type LoginFormValues,
+} from './LoginSchema'
+import { Link } from 'react-router'
+import EyeOff from '../assets/icons/eye-off.svg?react'
+import Eye from '../assets/icons/eye.svg?react'
+
+
+// API login Function
+async function login(data: LoginFormValues) {
+    const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/token?grant_type=password`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+            },
+
+            body: JSON.stringify({
+                email: data.email,
+                password: data.password,
+            }),
+
+
+        }
+    )
+
+    const result = await response.json()
+    if (!response.ok) {
+        throw new Error(
+            result.msg
+        )
+    }
+    return result
+}
+
+// Signup Component
+export default function Login() {
+    const [showPassword, setShowPassword] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
+    const [successMessage, setSuccessMessage] = useState('')
+
+    // zodResolver
+    const { register, handleSubmit, formState: { errors }, } = useForm<LoginFormValues>({
+        resolver: zodResolver(loginSchema),
+    })
+
+    // onSubmit
+    const onSubmit = async (data: LoginFormValues) => {
+        setIsLoading(true)
+        setSuccessMessage('')
+        try {
+            const result = await login(data)
+            console.log('Login successful:', result)
+            setSuccessMessage('Login successful!')
+        } catch (error) {
+            console.error('Login error:', error)
+        } finally {
+            setIsLoading(false)
+        }
+    }
+
+    const inputStyle =
+        'w-full rounded-md border border-slate-200 bg-indigo-50 p-3 text-sm outline-none transition focus:border-blue-600 focus:ring-1 focus:ring-blue-600'
+
+    const labelStyle =
+        'mb-2 block text-sm font-medium text-slate-700'
+
+    const errorStyle =
+        'mt-1 text-xs text-red-500'
+
+    return (
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
+            <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
+
+                <h1 className="mb-2 text-center text-2xl font-bold text-slate-900">Welcome Back</h1>
+
+                <p className="mb-6 text-center text-sm text-slate-500"> Please enter your details to access your workspace</p>
+
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                    {/* Email */}
+                    <div>
+                        <label htmlFor="email" className={labelStyle}>
+                            Email
+                        </label>
+
+                        <input
+                            id="email"
+                            type="email"
+                            placeholder="Enter your email"
+                            className={inputStyle}
+                            {...register('email')}
+                        />
+
+                        {errors.email && (
+                            <p className={errorStyle}>
+                                {errors.email.message}
+                            </p>
+                        )}
+                    </div>
+
+                    {/* Password */}
+                    <div>
+                        <label htmlFor="password" className={labelStyle}>
+                            Password
+                        </label>
+
+                        <div className="relative">
+                            <input
+                                id="password"
+                                type={showPassword ? 'text' : 'password'}
+                                placeholder="Enter your password"
+                                className={inputStyle}
+                                {...register('password')}
+                            />
+
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(!showPassword)}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-blue-700"
+                            >
+                                {showPassword ? (
+                                    <EyeOff className="w-5 h-5 text-gray-500" />
+                                ) : (
+                                    <Eye className="w-5 h-5 text-gray-500" />
+                                )}              </button>
+                        </div>
+
+                        {errors.password && (
+                            <p className={errorStyle}>
+                                {errors.password.message}
+                            </p>
+                        )}
+                    </div>
+
+
+                    {/* Success server massage */}
+                    {successMessage && (
+                        <p className="rounded-md bg-green-50 p-3 text-sm text-green-700">
+                            {successMessage}
+                        </p>
+                    )}
+
+                    {/* Submit */}
+                    <button
+                        type="submit"
+                        disabled={isLoading}
+                        className="w-full rounded-md bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                        {isLoading ? 'logging...' : 'Login'}
+                    </button>
+
+                    <p className="text-center">
+                        Don't have an account?
+                        <Link to="/sign-up" className="text-blue-700"> Sign Up</Link>
+                    </p>
+
+                </form>
+            </div>
+        </div>
+    )
+}
