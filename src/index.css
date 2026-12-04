@@ -2,32 +2,27 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-@import "tailwindcss";
-
 @theme {
   --font-sans: "Inter", sans-serif;
 
   /* Headings */
+
+  --text-heading-h1: 30px;
+  --text-heading-h1--line-height: 36px;
+  --text-heading-h1--font-weight: 600;
+  --text-heading-h1--letter-spacing: -0.4px;
+
+    --text-heading-h2: 24px;
+  --text-heading-h2--line-height: 32px;
+  --text-heading-h2--font-weight: 600;
+  --text-heading-h2--letter-spacing: -0.3px;
 
   --text-heading-h3: 20px;
   --text-heading-h3--line-height: 28px;
   --text-heading-h3--font-weight: 700;
   --text-heading-h3--letter-spacing: -0.2px;
 
-  --text-heading-h2: 24px;
-  --text-heading-h2--line-height: 32px;
-  --text-heading-h2--font-weight: 600;
-  --text-heading-h2--letter-spacing: -0.3px;
-
-  --text-body-medium-2: 14px;
-  --text-body-medium-2--line-height: 20px;
-  --text-body-medium-2--font-weight: 400;
-
-  --text-caption: 11px;
-  --text-caption--line-height: 16px;
-  --text-caption--font-weight: 700;
-
-  --text-body-large: 16px;
+ --text-body-large: 16px;
   --text-body-large--line-height: 24px;
   --text-body-large--font-weight: 400;
 
@@ -40,6 +35,14 @@
   --text-body-medium--line-height: 20px;
   --text-body-medium--font-weight: 500;
 
+  --text-body-medium-2: 14px;
+  --text-body-medium-2--line-height: 20px;
+  --text-body-medium-2--font-weight: 400;
+
+  --text-body-medium3: 14px;
+  --text-body-medium3--line-height: 20px;
+  --text-body-medium3--font-weight: 500;
+
   --text-label-meduim: 14px;
   --text-label-meduim--line-height: 20px;
   --text-label-meduim--font-weight: 600;
@@ -50,10 +53,39 @@
   --text-body-small--font-weight: 500;
   --text-body-small--letter-spacing: 0;
 
-  --text-heading-h1: 30px;
-  --text-heading-h1--line-height: 36px;
-  --text-heading-h1--font-weight: 600;
-  --text-heading-h1--letter-spacing: -0.4px;
+  
+  --text-body-display-meduim: 36px;
+  --text-body-display-meduim--line-height: 40px;
+  --text-body-display-meduim--letter-spacing: -0.5px;
+  --text-body--display-meduim--font-weight: 600;
+
+
+  --text-heading2-h3: 18px;
+  --text-heading2-h3--line-height: 28px;
+  --text-heading2-h3--font-weight: 600;
+  --text-heading2-h3--letter-spacing: 0;
+
+   --text-body-small2: 12px;
+  --text-body-small2--line-height: 18px;
+  --text-body-small2--font-weight: 400;
+  --text-body-small2--letter-spacing: 0;
+
+
+  --text-label-meduim2: 12px;
+  --text-label-meduim2--line-height: 16px;
+  --text-label-meduim2--letter-spacing: 0;
+  --text-label-meduim2--font-weight: 700;
+
+
+  --text-caption: 11px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 700;
+
+  --text-caption2: 11px;
+  --text-caption2--line-height: 16px;
+  --text-caption2--letter-spacing: 0;
+  --text-caption2--font-weight: 400;
+
 
   --text-micro: 10px;
   --text-micro--line-height: 15px;
@@ -64,55 +96,30 @@
   --text-micro2--line-height: 15px;
   --text-micro2--letter-spacing: 0;
   --text-micro2--font-weight: 400;
-
-  --text-heading2-h3: 18px;
-  --text-heading2-h3--line-height: 28px;
-  --text-heading2-h3--font-weight: 600;
-  --text-heading2-h3--letter-spacing: 0;
-
-  --text-label-meduim2: 12px;
-  --text-label-meduim2--line-height: 16px;
-  --text-label-meduim2--letter-spacing: 0;
-  --text-label-meduim2--font-weight: 700;
-
-  --text-caption2: 11px;
-  --text-caption2--line-height: 16px;
-  --text-caption2--letter-spacing: 0;
-  --text-caption2--font-weight: 400;
+  
+ --text-micro3: 9px;
+  --text-micro3--line-height: 14px;
+  --text-micro3--letter-spacing: 0;
+  --text-micro3--font-weight: 700;
 
   --text-micro4: 8px;
   --text-micro4--line-height: 12px;
   --text-micro4--letter-spacing: 0;
   --text-micro4--font-weight: 700;
 
-  --text-body-medium3: 14px;
-  --text-body-medium3--line-height: 20px;
-  --text-body-medium3--font-weight: 500;
-
-  --text-body-small2: 12px;
-  --text-body-small2--line-height: 18px;
-  --text-body-small2--font-weight: 400;
-  --text-body-small2--letter-spacing: 0;
-
-  --text-micro3: 9px;
-  --text-micro3--line-height: 14px;
-  --text-micro3--letter-spacing: 0;
-  --text-micro5--font-weight: 700;
-
-  --text-micro5: 7px;
+   --text-micro5: 7px;
   --text-micro5--line-height: 10.5px;
   --text-micro5--letter-spacing: 0;
   --text--micro5--font-weight: 700;
 
-  --text-body-display-meduim: 36px;
-  --text-body-display-meduim--line-height: 40px;
-  --text-body-display-meduim--letter-spacing: -0.5px;
-  --text-body--display-meduim--font-weight: 600;
-
-  --text-micro6: 7px;
+   --text-micro6: 7px;
   --text-micro6--line-height: 10.5px;
   --text-micro6--letter-spacing: 0;
   --text--micro6--font-weight: 400;
+
+
+
+ 
 
 
 
@@ -123,9 +130,9 @@
   --Primary-Default-129: #0052CC;
   --Background-Default-109: #F9F9FF;
   --Status-Error: #BA1A1A;
-  --palette-color-001: #434654;
-  --palette-color-002: #D7E2FF;
-  --palette-color-003: #F1F3FF;
+  --Palette-Color-001: #434654;
+  --Palette-Color-002: #D7E2FF;
+  --Palette-Color-003: #F1F3FF;
   --Palette-Color-004: #94A3B8;
   --palette-color-005: #041B3C;
   --Palette-Color-006: #C3C6D64D;

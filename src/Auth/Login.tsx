@@ -6,7 +6,7 @@ import {
     loginSchema,
     type LoginFormValues,
 } from './LoginSchema'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import EyeOff from '../assets/icons/eye-off.svg?react'
 import Eye from '../assets/icons/eye.svg?react'
 
@@ -26,8 +26,6 @@ async function login(data: LoginFormValues) {
                 email: data.email,
                 password: data.password,
             }),
-
-
         }
     )
 
@@ -45,6 +43,8 @@ export default function Login() {
     const [showPassword, setShowPassword] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
     const [successMessage, setSuccessMessage] = useState('')
+    const navigate = useNavigate()
+
 
     // zodResolver
     const { register, handleSubmit, formState: { errors }, } = useForm<LoginFormValues>({
@@ -59,6 +59,8 @@ export default function Login() {
             const result = await login(data)
             console.log('Login successful:', result)
             setSuccessMessage('Login successful!')
+                navigate('/')
+            
         } catch (error) {
             console.error('Login error:', error)
         } finally {
@@ -67,10 +69,10 @@ export default function Login() {
     }
 
     const inputStyle =
-        'w-full rounded-md border border-slate-200 bg-indigo-50 p-3 text-sm outline-none transition focus:border-blue-600 focus:ring-1 focus:ring-blue-600'
+        'w-full rounded-[2px] border border-slate-200 bg-[var(--Palette-Color-002)] py-[14px] px-[16px] text-sm outline-none transition focus:border-blue-600 focus:ring-1 focus:ring-blue-600'
 
     const labelStyle =
-        'mb-2 block text-sm font-medium text-slate-700'
+        'mb-2 block text-caption  text-[var(--Palette-Color-012)]'
 
     const errorStyle =
         'mt-1 text-xs text-red-500'
@@ -79,9 +81,9 @@ export default function Login() {
         <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
             <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
 
-                <h1 className="mb-2 text-center text-2xl font-bold text-slate-900">Welcome Back</h1>
+                <h1 className="mb-2 text-center text-heading-h1  text-[var(--Primary-Default)]">Welcome Back</h1>
 
-                <p className="mb-6 text-center text-sm text-slate-500"> Please enter your details to access your workspace</p>
+                <p className="mb-6 text-center text-body-medium-2 text-[var(--Palette-Color-012)]"> Please enter your details to access your workspace</p>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                     {/* Email */}
@@ -107,10 +109,7 @@ export default function Login() {
 
                     {/* Password */}
                     <div>
-                        <label htmlFor="password" className={labelStyle}>
-                            Password
-                        </label>
-
+                        <label htmlFor="password" className={labelStyle}>Password</label>
                         <div className="relative">
                             <input
                                 id="password"
@@ -138,6 +137,27 @@ export default function Login() {
                             </p>
                         )}
                     </div>
+                    <div className="flex items-center justify-between text-sm">
+
+                        {/* Remember Me */}
+                        <label className="flex items-center gap-2 cursor-pointer text-body-medium text-[var(--Palette-Color-001)]">
+                            <input
+                                type="checkbox"
+                                className="h-4 w-4 accent-blue-700  "
+                            />
+                            Remember me
+                        </label>
+
+                        {/* Forgot Password */}
+                        <Link
+                            to="/forgot-password"
+                            className="text-body-medium3 text[var(--Primary-Default)] hover:underline"
+                        >
+                            Forgot password?
+                        </Link>
+
+                    </div>
+
 
 
                     {/* Success server massage */}
@@ -151,15 +171,15 @@ export default function Login() {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full rounded-md bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="cursor-pointer w-full rounded-md bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {isLoading ? 'logging...' : 'Login'}
                     </button>
 
-                    <p className="text-center">
+                    <div className="text-center text-body-medium-2 text-[var(--Palette-Color-012)] border-t border-t-[1px] pt-[32px] border-[var(--Palette-Color-040)] ">
                         Don't have an account?
-                        <Link to="/sign-up" className="text-blue-700"> Sign Up</Link>
-                    </p>
+                        <Link to="/sign-up" className="text[var(--Primary-Default)] text-label-meduim"> Sign Up</Link>
+                    </div>
 
                 </form>
             </div>
