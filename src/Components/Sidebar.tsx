@@ -1,117 +1,180 @@
-import { Link } from 'react-router'
-import { useState } from 'react'
+
+import { Link ,useNavigate } from 'react-router'
+import { useState, useContext } from 'react'
+import { SidebarContext } from '../Context/SidebarContext'
 
 import Projects from '../assets/icons/Projects.svg?react'
 import Logo from '../assets/icons/Logo.svg?react'
-
 import Statictics from '../assets/icons/Statictics.svg?react'
-
 import ActiveProjects from '../assets/icons/ActiveProjects.svg?react'
 import Epics from '../assets/icons/Epics.svg?react'
-import TopArrow from '../assets/icons/TopArrow.svg?react'   
-import Members from '../assets/icons/Members.svg?react'     
+import TopArrow from '../assets/icons/TopArrow.svg?react'
+import Members from '../assets/icons/Members.svg?react'
 import Details from '../assets/icons/Details.svg?react'
-
 import Tasks from '../assets/icons/Tasks.svg?react'
+import logoutRequest from  './../Auth/logoutRequest' 
+import Cookies from '../Utils/cookies'
+import toast from 'react-hot-toast'
 
+function Sidebar() {
+  const { isOpen, setIsOpen } = useContext(SidebarContext)
 
-export default function Sidebar() {
-    const [isOpen, setIsOpen] = useState(false)
+  const [expand, setExpand] = useState(true)
+  const [projectsIsOpen, setProjectsIsOpen] = useState(false)
+  const [activeProjectsIsOpen, setActiveProjectsIsOpen] = useState(false)
 
-    const items = [
+  const items = [
+    { name: 'Projects', path: 'projects', Icon: Projects },
+    { name: 'Statictics', path: 'statictics', Icon: Statictics },
+    {
+      name: 'Active Projects',
+      path: 'activeProjects',
+      Icon: ActiveProjects,
+      Children: [
+        { name: 'Epics', path: 'epics', Icon: Epics },
+        { name: 'Tasks', path: 'tasks', Icon: Tasks },
+        { name: 'Members', path: 'member', Icon: Members },
+        { name: 'Details', path: 'tasks', Icon: Details },
+      ],
+    },
+    { name: 'Collabse', Icon: TopArrow },
+    { name: 'LogOut', path: 'login', Icon: TopArrow },
+  ]
+const navigate = useNavigate()
+  const handleLogout  = async()=>{
+    const toastId = toast.loading('Logging out...')
+    try {
+      await logoutRequest()
+          toast.success('Logged out successfully!', { id: toastId })
+      navigate('/login')
       
-        {
-            name: 'Epics',
-            path: 'epics',
-            Icon: Epics,
-        },
-        {
-            name: 'Tasks',
-            path: 'tasks',
-            Icon: Tasks,
-        },
-         {
-            name: 'Members',
-            path: 'member',
-            Icon: Members,
-        },
-          {
-            name: 'Details',
-            path: 'tasks',
-            Icon: Details,
-        },
-    ]
+    } catch (error) {
+          toast.success('Logged out successfully!', { id: toastId })
 
-    return (
-        <>
-            <div className="flex flex-col p-4 gap-4 bg-[var(--Palette-Color-003)] border border-2 h-[100vh]">
-                <div className='pb-[32px]'> {/* logo */}
-                    <div className='pr-2 pl-2 flex gap-2 '>
-                        <Logo className="w-[18px] h-5 text-gray-500" />
-                        <h1 className='pb-3 text-heading-h3'>TASKLY</h1>
+          console.error('Logout error:', error)
 
-                    </div>
-                </div>
+    }
+  }
 
-                <div className='flex flex-col gap-3 '>
-                    <div className='flex gap-3 rounded-[4px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] hover:bg-white focus:bg-white  pt-2.5 pb-2.5 pr-3 pl-3 '>
-                        <Projects className="w-[21px] h-5 text-[var(--Primary-Default)]" />
-                        <Link to="projects" className='text-body-medium3 text-[var(--Primary-Default)]'>Projects</Link>
-                    </div>
-                    
-                    <div className='flex gap-3 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] hover:bg-white focus:bg-white   pt-2.5 pb-2.5 pr-3 pl-3'>
-                        <Statictics className="w-5 h-5 text-gray-500" />
-                        <Link to="statictics" className='text-body-medium3 text-[var(--Primary-Default)]'>My Statistics</Link>
-                    </div>
+  return (
+    <div
+      className={`fixed inset-0 z-50 flex h-screen flex-col gap-4 border-2 bg-[var(--Palette-Color-003)] p-4 transition-all duration-300
+        ${isOpen ? 'flex w-full' : 'hidden'}
+        md:relative md:inset-auto md:z-auto md:flex md:h-[100vh]
+        ${expand ? 'md:w-64' : 'md:w-16'}
+      `}
+    >
+      {/* Logo */}
+      <div className="pb-[32px]">
+        <div className="flex gap-2 pr-2 pl-2">
+          <Logo className="hidden h-5 w-[18px] text-gray-500 md:block" />
 
-                </div>
+          {expand && <h1 className="pb-3 text-heading-h3">TASKLY</h1>}
+        </div>
+      </div>
 
-                <div className='relative w-full"'>
+      {/* Sidebar Items */}
+      <ul className="flex grow flex-col gap-4">
+        {items.map(({ name, path, Icon, Children }) => {
+          if (name === 'Active Projects' && !projectsIsOpen) return null
 
-                    {/* Dropdown Button */}
-                    <button
-                        type="button"
-                        onClick={() => setIsOpen(!isOpen)}
-                        className="flex items-center  gap-3  justify-between w-full p-3 rounded-tr-[6px] bg-[var(--Palette-Color-002)]"
+          if (name === 'Collabse') {
+            return (
+              <div key={name} className="mt-auto flex flex-col gap-3">
+                {items.slice(3).map(({ name, path, Icon }) => (
+                  <li key={name} className="flex gap-3 rounded-[4px]">
+                    <Link
+                      to={path || '#'}
+                     onClick={(e) => {
+  if (name === 'Collabse') {
+    e.preventDefault()
+    setExpand(!expand)
+  }
+
+  if (name === 'LogOut') {
+    e.preventDefault()
+    handleLogout ()
+  }
+}}
+                      className="group relative flex gap-3"
                     >
-                        <span className="flex items-center gap-3">
-                            <ActiveProjects className="w-[21px] h-5 text-[var(--Primary-Default)]" />
+                      <span className="h-5 w-[21px]">
+                        <Icon />
+                      </span>
 
-                            <span className="text-body-medium3 text-[var(--Primary-Default)]">
-                                Active Projects
-                            </span>
+                      {expand && <span>{name}</span>}
+
+                      {!expand && (
+                        <span className="absolute left-full ml-3 hidden whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-white group-hover:block">
+                          {name}
                         </span>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </div>
+            )
+          }
 
-                        <span className={`transition-transform ${isOpen ? 'rotate-180' : ''}`}>
-                        <TopArrow />
-                        </span>
-                    </button>
+          if (name === 'LogOut') return null
 
-                    {/* Dropdown Items */}
-                    {isOpen && (
-                        <div className="absolute top-full left-0 z-50  w-full  shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] border border-gray-100">
+          return (
+            <li key={name} className="flex flex-col gap-3">
+              {/* Parent Item */}
+              <Link
+                to={path || '#'}
+                onClick={() => {
+                  if (name === 'Projects') {
+                    setProjectsIsOpen(!projectsIsOpen)
+                  }
 
-                            {items.map(({ name, path, Icon }) => (
-                                <Link
-                                    key={path}
-                                    to={path}
-                                    onClick={() => setIsOpen(false)}
-                                    className="flex items-center gap-3 rounded-[4px] px-3 py-2.5 bg-[var(--Background-Default)] hover:bg-white focus:bg-white"
-                                >
-                                    <Icon className="w-[21px] h-5 text-[var(--Primary-Default)]" />
+                  if (name === 'Active Projects') {
+                    setActiveProjectsIsOpen(!activeProjectsIsOpen)
+                  }
+                }}
+                className="group relative flex gap-3"
+              >
+                <span className="h-5 w-[21px]">
+                  <Icon />
+                </span>
 
-                                    <span className="text-body-medium3 text-[var(--Primary-Default)]">
-                                        {name}
-                                    </span>
-                                </Link>
-                            ))}
+                {expand && <span>{name}</span>}
 
-                        </div>
+                {!expand && (
+                  <span className="absolute left-full ml-3 hidden whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-white group-hover:block">
+                    {name}
+                  </span>
+                )}
+              </Link>
+
+              {/* Children */}
+              {Children && (expand || activeProjectsIsOpen) &&
+                Children.map((child) => (
+                  <Link
+                    key={child.name}
+                    to={child.path}
+                    className="group relative flex gap-3"
+                  >
+                    <span className="h-5 w-[21px]">
+                      <child.Icon />
+                    </span>
+
+                    {expand && <span>{child.name}</span>}
+
+                    {!expand && (
+                      <span className="absolute left-full ml-3 hidden whitespace-nowrap rounded bg-gray-800 px-2 py-1 text-white group-hover:block">
+                        {child.name}
+                      </span>
                     )}
+                  </Link>
+                ))}
+            </li>
+          )
+        })}
+      </ul>
 
-                </div>
-            </div>
-
-        </>
-    )
+    </div>
+  )
 }
+
+export default Sidebar

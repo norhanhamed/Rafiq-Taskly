@@ -5,36 +5,48 @@ import Signup from './Auth/SignUp'
 import Login from './Auth/Login'
 import Layout from './Components/Layout'
 import Projects from './Pages/Projects'
-import Home from './Pages/Home'
 import Statictics from './Pages/Statictics'
 import Tasks from './Pages/Tasks'
 import Member from './Pages/Member'
 import Epics from './Pages/Epics'
-
+import { SidebarProvider } from './Context/SidebarContext'
+import ActiveProjects from './Pages/ActiveProjects'
+import ProtectedRoute from './Auth/ProtectedRoute'
 
 function App() {
 
 
-  const router = createBrowserRouter([
-    {
-      path: "", element: <Layout />, children: [
-        { path: "/", element: <Home /> },
-        { path: "projects", element: <Projects /> },
-        { path: "statictics", element: <Statictics /> },
-        { path: "tasks", element: <Tasks /> },
-        { path: "member", element: <Member /> },
-        { path: "epics", element: <Epics /> },
 
+const router = createBrowserRouter([
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        path: '/',
+        element: (
+          <SidebarProvider>
+            <Layout />
+          </SidebarProvider>
+        ),
+        children: [
+          { path: 'projects', element: <Projects /> },
+          { path: 'activeProjects', element: <ActiveProjects /> },
+          { path: 'statictics', element: <Statictics /> },
+          { path: 'tasks', element: <Tasks /> },
+          { path: 'member', element: <Member /> },
+          { path: 'epics', element: <Epics /> },
+        ],
+      },
+    ],
+  },
+  { path: 'sign-up', element: <Signup /> },
+  { path: 'login', element: <Login /> },
+])
 
-
-      ]
-    },
-    { path: "sign-up", element: <Signup /> },
-    { path: "login", element: <Login /> },
-
-  ])
 
   return (
+        <Toaster position="top-right" />
+
     <RouterProvider router={router} />
 
   )

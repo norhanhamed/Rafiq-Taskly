@@ -10,6 +10,8 @@ import { Link, useNavigate } from 'react-router'
 import EyeOff from '../assets/icons/eye-off.svg?react'
 import Eye from '../assets/icons/eye.svg?react'
 
+import Cookies from '../Utils/cookies'
+
 
 // API login Function
 async function login(data: LoginFormValues) {
@@ -35,6 +37,14 @@ async function login(data: LoginFormValues) {
             result.msg
         )
     }
+    Cookies.set('access_token', result.access_token, result.expires_in)
+    Cookies.set('refresh_token', result.refresh_token, 60 * 60 * 24 * 30)
+
+    console.log('Saved access token:', Cookies.get('access_token'))
+console.log('Saved refresh token:', Cookies.get('refresh_token'))
+
+    console.log(result)
+
     return result
 }
 
@@ -59,8 +69,8 @@ export default function Login() {
             const result = await login(data)
             console.log('Login successful:', result)
             setSuccessMessage('Login successful!')
-                navigate('/')
-            
+            navigate('/')
+
         } catch (error) {
             console.error('Login error:', error)
         } finally {
