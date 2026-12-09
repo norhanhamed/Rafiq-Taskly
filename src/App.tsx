@@ -4,7 +4,7 @@ import './App.css'
 import Signup from './Auth/SignUp'
 import Login from './Auth/Login'
 import Layout from './Components/Layout'
-import Projects from './Pages/Projects'
+import Projects from './Pages/Projects/Projects'
 import Statictics from './Pages/Statictics'
 import Tasks from './Pages/Tasks'
 import Member from './Pages/Member'
@@ -13,6 +13,7 @@ import { SidebarProvider } from './Context/SidebarContext'
 import ActiveProjects from './Pages/ActiveProjects'
 import ProtectedRoute from './Auth/ProtectedRoute'
 import { Toaster } from 'react-hot-toast'
+import ProjectsProvider from './Context/Project.Context'
 
 function App() {
   const router = createBrowserRouter([
@@ -23,7 +24,9 @@ function App() {
           path: '/',
           element: (
             <SidebarProvider>
-              <Layout />
+              <ProjectsProvider>
+                <Layout />
+              </ProjectsProvider>
             </SidebarProvider>
           ),
           children: [

@@ -41,12 +41,7 @@
 
   --text-body-medium3: 14px;
   --text-body-medium3--line-height: 20px;
-  --text-body-medium3--font-weight: 500;
-
-  --text-label-meduim: 14px;
-  --text-label-meduim--line-height: 20px;
-  --text-label-meduim--font-weight: 600;
-  --text-label-meduim--letter-spacing: 0;
+  --text-body-medium3--font-weight: 600;
 
   --text-body-small: 12px;
   --text-body-small--line-height: 18px;
@@ -70,6 +65,11 @@
   --text-body-small2--font-weight: 400;
   --text-body-small2--letter-spacing: 0;
 
+
+  --text-label-meduim: 14px;
+  --text-label-meduim--line-height: 20px;
+  --text-label-meduim--font-weight: 600;
+  --text-label-meduim--letter-spacing: 0;
 
   --text-label-meduim2: 12px;
   --text-label-meduim2--line-height: 16px;

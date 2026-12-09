@@ -1,8 +1,9 @@
+import type { ProjectsFormValues } from '../Pages/Projects/ProjectSchema';
 import Cookies from '../Utils/cookies'
 
 
 
-import { createContext, useContext } from "react";
+import { createContext  } from "react";
 
 export const ProjectsContext = createContext();
 
@@ -11,7 +12,7 @@ export default function ProjectsProvider({ children }) {
 
 
     //add project function
-    async function addProject(data: LoginFormValues) {
+    async function addProject(data: ProjectsFormValues ) {
         const accessToken = Cookies.get('access_token')
 
         const response = await fetch(
@@ -31,9 +32,12 @@ export default function ProjectsProvider({ children }) {
             }
         )
         const result = await response.json();
+                console.log(result)
+
         if (!result.response) {
             throw new Error(result.msg)
         }
+        console.log(result)
 
     }
 

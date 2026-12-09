@@ -8,7 +8,7 @@ export default function Layout() {
           <Sidebar />
           <div className='grow flex flex-col '>
             <Navbar />
-            <main className=" grow overflow-y-auto">
+            <main className=" min-h-0  grow overflow-y-auto bg-[var(--Background-Default-109)] ">
               <Outlet/>
             </main>
           </div>
