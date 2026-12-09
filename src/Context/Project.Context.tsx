@@ -45,7 +45,7 @@ export default function ProjectsProvider({ children }) {
         </ProjectsContext.Provider>
     )
 
-
+}
 
 
 
