@@ -9,9 +9,7 @@ import {
 import { Link, useNavigate } from 'react-router'
 import EyeOff from '../assets/icons/eye-off.svg?react'
 import Eye from '../assets/icons/eye.svg?react'
-
 import Cookies from '../Utils/cookies'
-
 
 // API login Function
 async function login(data: LoginFormValues) {
@@ -23,7 +21,6 @@ async function login(data: LoginFormValues) {
                 'Content-Type': 'application/json',
                 apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
             },
-
             body: JSON.stringify({
                 email: data.email,
                 password: data.password,
@@ -32,10 +29,9 @@ async function login(data: LoginFormValues) {
     )
 
     const result = await response.json()
+
     if (!response.ok) {
-        throw new Error(
-            result.msg
-        )
+        throw new Error(result.msg)
     }
 
     Cookies.set('access_token', result.access_token, result.expires_in)
@@ -49,16 +45,19 @@ async function login(data: LoginFormValues) {
     return result
 }
 
-// Signup Component
+// Login Component
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
     const [successMessage, setSuccessMessage] = useState('')
     const navigate = useNavigate()
 
-
     // zodResolver
-    const { register, handleSubmit, formState: { errors }, } = useForm<LoginFormValues>({
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<LoginFormValues>({
         resolver: zodResolver(loginSchema),
     })
 
@@ -66,12 +65,12 @@ export default function Login() {
     const onSubmit = async (data: LoginFormValues) => {
         setIsLoading(true)
         setSuccessMessage('')
+
         try {
             const result = await login(data)
             console.log('Login successful:', result)
             setSuccessMessage('Login successful!')
             navigate('/')
-
         } catch (error) {
             console.error('Login error:', error)
         } finally {
@@ -83,18 +82,20 @@ export default function Login() {
         'w-full rounded-[2px] border border-slate-200 bg-[var(--Palette-Color-002)] py-[14px] px-[16px] text-sm outline-none transition focus:border-blue-600 focus:ring-1 focus:ring-blue-600'
 
     const labelStyle =
-        'mb-2 block text-caption  text-[var(--Palette-Color-012)]'
+        'mb-2 block text-caption text-[var(--Palette-Color-012)]'
 
-    const errorStyle =
-        'mt-1 text-xs text-red-500'
+    const errorStyle = 'mt-1 text-xs text-red-500'
 
     return (
         <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
             <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
+                <h1 className="mb-2 text-center text-heading-h1 text-[var(--Primary-Default)]">
+                    Welcome Back
+                </h1>
 
-                <h1 className="mb-2 text-center text-heading-h1  text-[var(--Primary-Default)]">Welcome Back</h1>
-
-                <p className="mb-6 text-center text-body-medium-2 text-[var(--Palette-Color-012)]"> Please enter your details to access your workspace</p>
+                <p className="mb-6 text-center text-body-medium-2 text-[var(--Palette-Color-012)]">
+                    Please enter your details to access your workspace
+                </p>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                     {/* Email */}
@@ -120,7 +121,10 @@ export default function Login() {
 
                     {/* Password */}
                     <div>
-                        <label htmlFor="password" className={labelStyle}>Password</label>
+                        <label htmlFor="password" className={labelStyle}>
+                            Password
+                        </label>
+
                         <div className="relative">
                             <input
                                 id="password"
@@ -139,7 +143,8 @@ export default function Login() {
                                     <EyeOff className="w-5 h-5 text-gray-500" />
                                 ) : (
                                     <Eye className="w-5 h-5 text-gray-500" />
-                                )}              </button>
+                                )}
+                            </button>
                         </div>
 
                         {errors.password && (
@@ -148,13 +153,13 @@ export default function Login() {
                             </p>
                         )}
                     </div>
-                    <div className="flex items-center justify-between text-sm">
 
+                    <div className="flex items-center justify-between text-sm">
                         {/* Remember Me */}
-                        <label className="flex items-center gap-2 cursor-pointer text-body-medium text-[var(--Palette-Color-001)]">
+                        <label className="flex cursor-pointer items-center gap-2 text-body-medium text-[var(--Palette-Color-001)]">
                             <input
                                 type="checkbox"
-                                className="h-4 w-4 accent-blue-700  "
+                                className="h-4 w-4 accent-blue-700"
                             />
                             Remember me
                         </label>
@@ -162,16 +167,13 @@ export default function Login() {
                         {/* Forgot Password */}
                         <Link
                             to="/forgot-password"
-                            className="text-body-medium3 text[var(--Primary-Default)] hover:underline"
+                            className="text-body-medium3 text-[var(--Primary-Default)] hover:underline"
                         >
                             Forgot password?
                         </Link>
-
                     </div>
 
-
-
-                    {/* Success server massage */}
+                    {/* Success server message */}
                     {successMessage && (
                         <p className="rounded-md bg-green-50 p-3 text-sm text-green-700">
                             {successMessage}
@@ -182,16 +184,21 @@ export default function Login() {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="cursor-pointer w-full rounded-md bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="w-full cursor-pointer rounded-md bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {isLoading ? 'logging...' : 'Login'}
                     </button>
 
-                    <div className="text-center text-body-medium-2 text-[var(--Palette-Color-012)] border-t border-t-[1px] pt-[32px] border-[var(--Palette-Color-040)] ">
+                    <div className="border-t border-t-[1px] border-[var(--Palette-Color-040)] pt-[32px] text-center text-body-medium-2 text-[var(--Palette-Color-012)]">
                         Don't have an account?
-                        <Link to="/sign-up" className="text[var(--Primary-Default)] text-label-meduim"> Sign Up</Link>
+                        <Link
+                            to="/sign-up"
+                            className="text-label-meduim text-[var(--Primary-Default)]"
+                        >
+                            {' '}
+                            Sign Up
+                        </Link>
                     </div>
-
                 </form>
             </div>
         </div>
