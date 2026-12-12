@@ -12,7 +12,7 @@
   --text-heading-h1--font-weight: 600;
   --text-heading-h1--letter-spacing: -0.4px;
 
-    --text-heading-h2: 24px;
+  --text-heading-h2: 24px;
   --text-heading-h2--line-height: 32px;
   --text-heading-h2--font-weight: 600;
   --text-heading-h2--letter-spacing: -0.3px;
@@ -22,7 +22,7 @@
   --text-heading-h3--font-weight: 700;
   --text-heading-h3--letter-spacing: -0.2px;
 
- --text-body-large: 16px;
+  --text-body-large: 16px;
   --text-body-large--line-height: 24px;
   --text-body-large--font-weight: 400;
 
@@ -48,7 +48,7 @@
   --text-body-small--font-weight: 500;
   --text-body-small--letter-spacing: 0;
 
-  
+
   --text-body-display-meduim: 36px;
   --text-body-display-meduim--line-height: 40px;
   --text-body-display-meduim--letter-spacing: -0.5px;
@@ -60,7 +60,7 @@
   --text-heading2-h3--font-weight: 600;
   --text-heading2-h3--letter-spacing: 0;
 
-   --text-body-small2: 12px;
+  --text-body-small2: 12px;
   --text-body-small2--line-height: 18px;
   --text-body-small2--font-weight: 400;
   --text-body-small2--letter-spacing: 0;
@@ -96,8 +96,8 @@
   --text-micro2--line-height: 15px;
   --text-micro2--letter-spacing: 0;
   --text-micro2--font-weight: 400;
-  
- --text-micro3: 9px;
+
+  --text-micro3: 9px;
   --text-micro3--line-height: 14px;
   --text-micro3--letter-spacing: 0;
   --text-micro3--font-weight: 700;
@@ -107,19 +107,19 @@
   --text-micro4--letter-spacing: 0;
   --text-micro4--font-weight: 700;
 
-   --text-micro5: 7px;
+  --text-micro5: 7px;
   --text-micro5--line-height: 10.5px;
   --text-micro5--letter-spacing: 0;
   --text--micro5--font-weight: 700;
 
-   --text-micro6: 7px;
+  --text-micro6: 7px;
   --text-micro6--line-height: 10.5px;
   --text-micro6--letter-spacing: 0;
   --text--micro6--font-weight: 400;
 
 
 
- 
+
 
 
 

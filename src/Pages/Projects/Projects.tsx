@@ -1,131 +1,107 @@
-import { useContext, useState } from 'react'
-import {
-  ProjectSchema,
-  type ProjectsFormValues,
-} from './ProjectSchema'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
-import { ProjectsContext } from '../../Context/Project.Context'
-import { useNavigate } from 'react-router'
-import toast from 'react-hot-toast'
-import ArrowIcon from '../../assets/icons/ArrowIcon.svg?react'
-import ProjectFormIcon from '../../assets/icons/projectFormIcon.svg?react'
+import { useEffect, useState } from "react";
+import Cookies from "../../Utils/cookies"
+import ProjectCard from "../../Components/ProjectCard";
+import { useNavigate } from "react-router";
+import Download from '../../assets/projectCardIcon/Download.svg?react'
+
 export default function Projects() {
-  const { addProject } = useContext(ProjectsContext)
 
-  // zodResolver
-  const { register, handleSubmit, formState: { errors }, } = useForm<ProjectsFormValues>({
-    resolver: zodResolver(ProjectSchema),
-  })
-
-  const inputStyle =
-    'w-full rounded-[2px] border border-slate-200 bg-[var(--Palette-Color-002)] py-[14px] px-[16px] text-sm outline-none transition focus:border-blue-600 focus:ring-1 focus:ring-blue-600'
-
-  const labelStyle =
-    'mb-2 block text-caption text-[var(--Palette-Color-012)]'
-
-  const errorStyle = 'mt-1 text-xs text-red-500'
-  const [isLoading, setIsLoading] = useState(false)
-  const [Error, setError] = useState("")
+  const [projects, setProjects] = useState([])
   const navigate = useNavigate()
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // onSubmit
-  const onSubmit = async (data: ProjectsFormValues) => {
-    setIsLoading(true)
+  const projectsPerPage = 6;
+  const lastProjectIndex = currentPage * projectsPerPage;
+  const firstProjectIndex = lastProjectIndex - projectsPerPage;
 
-    try {
-      const result = await addProject(data)
-      console.log('Login successful:', result)
-      toast.success('Project created successfully')
-      navigate('/projects')
-    } catch (error) {
-      setError(error)
+  const currentProjects = projects.slice(
+    firstProjectIndex,
+    lastProjectIndex
+  );
+  const totalPages = Math.ceil(projects.length / projectsPerPage);
 
-    } finally {
-      setIsLoading(false)
-    }
+  // GetAllProjects
+  async function GetAllProjects() {
+    const access_token = Cookies.get('access_token')
+    const response = await fetch(
+      `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/get_projects`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${access_token}`
+        }
+      }
+    )
+    const data = await response.json();
+    console.log(data);
+    setProjects(data);
+
   }
+  useEffect(() => { GetAllProjects() }, []);
 
   return (
     <>
-      <div className="flex flex-col  ">
-        <div className=' flex flex-col pt-8 pl-8 justify-between'>
-          <div className=' flex gap-2'>
-            <h3 className='capitalize text-label-meduim  text-[var(--Palette-Color-008)]'>projects</h3>
-            <ArrowIcon />
-            <h3 className='capitalize text-label-meduim text-[var(--Primary-Default)]'>add new project</h3>
+      <div className="flex flex-col gap-10 p-[32px]">
+
+        <div className=" flex justify-between pr-0 ">
+          <div className=" flex flex-col gap-1 ">
+            <h2 className="text-heading-h1 text-[var(--Primary-Default)]" >Projects</h2>
+            <p className="text-body-large text [var(--Palette-Color-001)]">Manage and curate your projects</p>
           </div>
-          <div className="pt-4">
-            <h1 className='text-heading-h1 text-[var(--Primary-Default)]'>Add New Project</h1>
+
+          <div>
+            <button onClick={() => (navigate('/projects/add'))}
+              className="  fixed bottom-6 right-6 z-50 flex gap-2  items-center justify-center rounded-[12px] lg:rounded-[2px] w-[56px] h-[56px] lg:w-auto lg:h-auto  cursor-pointer  text-label-large  text-[var(--Background-Default)] bg-[linear-gradient(#003D9B,#0052CC)] 
+              p-[12px_24px] lg:static  ">
+              <span className="lg:hidden">+</span>
+              <span className="hidden lg:inline">Create New Project</span>
+
+            </button>
+
           </div>
         </div>
 
-        <div className="bl7 w-fit self-center flex flex-col items-center justify-center bg-[var(--Background-Default)] rounded-2 px-4 ">
-          <div className="flex gap-4 border border-b-[1px]  border-[var(--Palette-Color-003)] p-[32px_32px_40px_32px]">
-            <div>
-              <ProjectFormIcon className="rounded-[4px] p-3" />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-[24px]">
+          {currentProjects.map((project) => (
+            <div key={project.id}>
+              <ProjectCard projectInfo={project} />
             </div>
-            <div>
-              <p className='text-heading-h2 text-[var(--Primary-Default)]'>Initialize New Project</p>
-              <p className='text-body-medium-2 text-[var(--Palette-Color-012)]'>Define the scope and foundational details of your project.</p>
+          ))}
+          {/* Add project Card */}
+          <div className="cursor-pointer flex flex-col items-center justify-center p-6 rounded-2 border-[2px] border-dashed border-[var(--Palette-Color-021)] bg-[var(--Background-Default)]" >
+            <div className="flex flex-col gap-4 items-center justify-center" >
+              <Download onClick={() => navigate('/projects/add')} />
+              <p className="text-body-medium3 text-[var(--Palette-Color-001)]">
+                ADD PROJECT
+              </p>
             </div>
+
           </div>
-
-
-          <form onSubmit={handleSubmit(onSubmit)}
-            className="w-full flex flex-col items-center justify-center gap-8 p-8 rounded-[8px] border border-[1px] border-[var( --Palette-Color-021)] bg-[var(--Background-Default)]shadow-[0px_1px_2px_0px] ">
-            {/* Name */}
-            <div className="flex flex-col gap-2 w-full" >
-              <label htmlFor="name" className=" text-caption text-[#4F5F7B]">Project TITLE  <span className='text-red-500'> *</span></label>
-
-              <input
-                id="name"
-                type="text"
-                placeholder="Tasks Management project"
-                className=' text-body-large text-[var(--Primary-Default)] rounded-[8px] p-[12px_16px_12px_16px] bg-[var(--Palette-Color-002)]  '
-                {...register('name')}
-              />
-
-              {errors.name && (
-                <p className={errorStyle}>
-                  {errors.name.message}
-                </p>
-              )}
-            </div>
-            {/*description*/}
-            <div className='flex flex-col gap-2 w-full'>
-              <label htmlFor="desc" className='text-caption text-[#4F5F7B]'> Description</label>
-
-              <textarea
-                id="desc"
-                rows={5}
-                className=' resize-none rounded-[8px] p-[12px_16px] bg-[var(--Palette-Color-002)]'
-                {...register("description")}
-                placeholder="Provide a high-level overview of the project's architectural objectives and 
-key milestones..."
-              ></textarea>
-              {errors.description && (
-                <p className={errorStyle}> {errors.description.message} </p>
-              )}
-            </div>
-            {/* Submit */}
-            <div className='flex  w-full justify-between items-center pt-4'>
-              <button className='rounded-[4px] p-[12px_24px_12px_24px] text-[var(--Palette-Color-012)] text-body-medium3'>Back</button>
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="rounded-[4px] p-[12px_32px_12px_32px] text-body-medium3 cursor-pointer bg-[linear-gradient(#003D9B,#0052CC)] text-[var(--Background-Default)]  "
-              >
-                {isLoading ? 'Creating...' : 'Create Project'}
-              </button>
-            </div>
-            {Error && (<p className="rounded-md bg-red-50 p-3 text-sm text-red-600">Failed To Add New Project, Try Again Later </p>)}
-
-          </form>
-
+          
         </div>
+        <div className="flex justify-center items-center gap-4">
+          <button
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage(currentPage - 1)}
+          >
+            Previous
+          </button>
+
+          <span>
+            {currentPage} / {totalPages}
+          </span>
+
+          <button
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage(currentPage + 1)}
+          >
+            Next
+          </button>
+        </div>
+
       </div>
-
     </>
   )
 }

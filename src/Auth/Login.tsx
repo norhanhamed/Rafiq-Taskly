@@ -70,7 +70,7 @@ export default function Login() {
             const result = await login(data)
             console.log('Login successful:', result)
             setSuccessMessage('Login successful!')
-            navigate('/')
+            navigate('/Projects')
         } catch (error) {
             console.error('Login error:', error)
         } finally {

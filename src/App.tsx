@@ -13,7 +13,7 @@ import { SidebarProvider } from './Context/SidebarContext'
 import ActiveProjects from './Pages/ActiveProjects'
 import ProtectedRoute from './Auth/ProtectedRoute'
 import { Toaster } from 'react-hot-toast'
-import ProjectsProvider from './Context/Project.Context'
+import Add from './Pages/Projects/Add'
 
 function App() {
   const router = createBrowserRouter([
@@ -24,9 +24,7 @@ function App() {
           path: '/',
           element: (
             <SidebarProvider>
-              <ProjectsProvider>
-                <Layout />
-              </ProjectsProvider>
+              <Layout />
             </SidebarProvider>
           ),
           children: [
@@ -36,6 +34,8 @@ function App() {
             { path: 'tasks', element: <Tasks /> },
             { path: 'member', element: <Member /> },
             { path: 'epics', element: <Epics /> },
+            { path: 'projects/add', element: <Add /> },
+
           ],
         },
       ],
