@@ -14,6 +14,7 @@ import ActiveProjects from './Pages/ActiveProjects'
 import ProtectedRoute from './Auth/ProtectedRoute'
 import { Toaster } from 'react-hot-toast'
 import Add from './Pages/Projects/Add'
+import Details from './Pages/Details'
 
 function App() {
   const router = createBrowserRouter([
@@ -32,7 +33,9 @@ function App() {
             { path: 'activeProjects', element: <ActiveProjects /> },
             { path: 'statictics', element: <Statictics /> },
             { path: 'tasks', element: <Tasks /> },
-            { path: 'member', element: <Member /> },
+            { path: 'members', element: <Member /> },
+            { path: 'edit', element: <Details /> },
+
             { path: 'epics', element: <Epics /> },
             { path: 'projects/add', element: <Add /> },
 

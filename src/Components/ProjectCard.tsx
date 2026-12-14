@@ -7,26 +7,26 @@ import Edit from '../assets/projectCardIcon/Edit.svg?react'
 
 export default function ProjectCard({ projectInfo }) {
   const { description, name, created_at } = projectInfo;
-const navigate = useNavigate()
+  const navigate = useNavigate()
   return (
     <>
-      <div onClick={()=> navigate('./epics')}
+      <div  onClick={()=> {navigate('/epics')}}
       className=" flex flex-col gap-4 rounded-2 cursor-pointer border-[1px] border-dashed border-[var(--Palette-Color-021)] p-[24px] bg-[var(--Background-Default)] ">
         <div className="flex flex-col gap-2">
           <h2 className="text-heading2-h3 text-[var(--Primary-Default)]">{name}</h2>
           <div className="text-body-medium-2 text-[var(--Palette-Color-001) line-clamp-3 ">{description}</div>
           <ul className="flex pt-[10px] gap-[4px] overflow-hidden ">
             <li>
-              <Link to='epics'> <Epics /> </Link>
+              <Link to='/epics'> <Epics /> </Link>
             </li>
             <li>
-              <Link to=''><Tasks /></Link>
+              <Link to='/tasks'><Tasks /></Link>
             </li>
             <li>
-              <Link to=''><Members /> </Link>
+              <Link to='/members'><Members /> </Link>
             </li>
             <li>
-              <Link to=''><Edit /> </Link>
+              <Link to='/edit'><Edit /> </Link>
             </li>
           </ul>
         </div>

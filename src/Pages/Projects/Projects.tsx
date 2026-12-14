@@ -10,7 +10,7 @@ export default function Projects() {
   const navigate = useNavigate()
   const [currentPage, setCurrentPage] = useState(1);
 
-  const projectsPerPage = 6;
+  const projectsPerPage = 5;
   const lastProjectIndex = currentPage * projectsPerPage;
   const firstProjectIndex = lastProjectIndex - projectsPerPage;
 
