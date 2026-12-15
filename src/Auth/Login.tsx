@@ -10,6 +10,7 @@ import { Link, useNavigate } from 'react-router'
 import EyeOff from '../assets/icons/eye-off.svg?react'
 import Eye from '../assets/icons/eye.svg?react'
 import Cookies from '../Utils/cookies'
+import LogoComp from '../Components/LogoComp'
 
 // API login Function
 async function login(data: LoginFormValues) {
@@ -45,7 +46,6 @@ async function login(data: LoginFormValues) {
     return result
 }
 
-// Login Component
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
@@ -87,120 +87,126 @@ export default function Login() {
     const errorStyle = 'mt-1 text-xs text-red-500'
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
-            <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
-                <h1 className="mb-2 text-center text-heading-h1 text-[var(--Primary-Default)]">
-                    Welcome Back
-                </h1>
+        <>
+            <div className='flex flex-col min-h-screen  bg-[var(--Background-Default-109)] '>
+                <div> <LogoComp /></div>
+                <div className="flex  items-center justify-center bg-slate-50 px-4 py-10">
+                    <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
+                        <h1 className="mb-2 text-center text-heading-h1 text-[var(--Primary-Default)]">
+                            Welcome Back
+                        </h1>
 
-                <p className="mb-6 text-center text-body-medium-2 text-[var(--Palette-Color-012)]">
-                    Please enter your details to access your workspace
-                </p>
-
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                    {/* Email */}
-                    <div>
-                        <label htmlFor="email" className={labelStyle}>
-                            Email
-                        </label>
-
-                        <input
-                            id="email"
-                            type="email"
-                            placeholder="Enter your email"
-                            className={inputStyle}
-                            {...register('email')}
-                        />
-
-                        {errors.email && (
-                            <p className={errorStyle}>
-                                {errors.email.message}
-                            </p>
-                        )}
-                    </div>
-
-                    {/* Password */}
-                    <div>
-                        <label htmlFor="password" className={labelStyle}>
-                            Password
-                        </label>
-
-                        <div className="relative">
-                            <input
-                                id="password"
-                                type={showPassword ? 'text' : 'password'}
-                                placeholder="Enter your password"
-                                className={inputStyle}
-                                {...register('password')}
-                            />
-
-                            <button
-                                type="button"
-                                onClick={() => setShowPassword(!showPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-blue-700"
-                            >
-                                {showPassword ? (
-                                    <EyeOff className="w-5 h-5 text-gray-500" />
-                                ) : (
-                                    <Eye className="w-5 h-5 text-gray-500" />
-                                )}
-                            </button>
-                        </div>
-
-                        {errors.password && (
-                            <p className={errorStyle}>
-                                {errors.password.message}
-                            </p>
-                        )}
-                    </div>
-
-                    <div className="flex items-center justify-between text-sm">
-                        {/* Remember Me */}
-                        <label className="flex cursor-pointer items-center gap-2 text-body-medium text-[var(--Palette-Color-001)]">
-                            <input
-                                type="checkbox"
-                                className="h-4 w-4 accent-blue-700"
-                            />
-                            Remember me
-                        </label>
-
-                        {/* Forgot Password */}
-                        <Link
-                            to="/forgot-password"
-                            className="text-body-medium3 text-[var(--Primary-Default)] hover:underline"
-                        >
-                            Forgot password?
-                        </Link>
-                    </div>
-
-                    {/* Success server message */}
-                    {successMessage && (
-                        <p className="rounded-md bg-green-50 p-3 text-sm text-green-700">
-                            {successMessage}
+                        <p className="mb-6 text-center text-body-medium-2 text-[var(--Palette-Color-012)]">
+                            Please enter your details to access your workspace
                         </p>
-                    )}
 
-                    {/* Submit */}
-                    <button
-                        type="submit"
-                        disabled={isLoading}
-                        className="w-full cursor-pointer rounded-md bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                        {isLoading ? 'logging...' : 'Login'}
-                    </button>
+                        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                            {/* Email */}
+                            <div>
+                                <label htmlFor="email" className={labelStyle}>
+                                    Email
+                                </label>
 
-                    <div className="border-t border-t-[1px] border-[var(--Palette-Color-040)] pt-[32px] text-center text-body-medium-2 text-[var(--Palette-Color-012)]">
-                        Don't have an account?
-                        <Link
-                            to="/sign-up"
-                            className="text-label-meduim text-[var(--Primary-Default)]"
-                        >
-                            {' '}
-                            Sign Up
-                        </Link>
+                                <input
+                                    id="email"
+                                    type="email"
+                                    placeholder="Enter your email"
+                                    className={inputStyle}
+                                    {...register('email')}
+                                />
+
+                                {errors.email && (
+                                    <p className={errorStyle}>
+                                        {errors.email.message}
+                                    </p>
+                                )}
+                            </div>
+
+                            {/* Password */}
+                            <div>
+                                <label htmlFor="password" className={labelStyle}>
+                                    Password
+                                </label>
+
+                                <div className="relative">
+                                    <input
+                                        id="password"
+                                        type={showPassword ? 'text' : 'password'}
+                                        placeholder="Enter your password"
+                                        className={inputStyle}
+                                        {...register('password')}
+                                    />
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-blue-700"
+                                    >
+                                        {showPassword ? (
+                                            <EyeOff className="w-5 h-5 text-gray-500" />
+                                        ) : (
+                                            <Eye className="w-5 h-5 text-gray-500" />
+                                        )}
+                                    </button>
+                                </div>
+
+                                {errors.password && (
+                                    <p className={errorStyle}>
+                                        {errors.password.message}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div className="flex items-center justify-between text-sm">
+                                {/* Remember Me */}
+                                <label className="flex cursor-pointer items-center gap-2 text-body-medium text-[var(--Palette-Color-001)]">
+                                    <input
+                                        type="checkbox"
+                                        className="h-4 w-4 accent-blue-700"
+                                    />
+                                    Remember me
+                                </label>
+
+                                {/* Forgot Password */}
+                                <Link
+                                    to="/ForgetPassword"
+                                    className="text-body-medium3 text-[var(--Primary-Default)] hover:underline"
+                                >
+                                    Forgot password?
+                                </Link>
+                            </div>
+
+                            {/* Success server message */}
+                            {successMessage && (
+                                <p className="rounded-md bg-green-50 p-3 text-sm text-green-700">
+                                    {successMessage}
+                                </p>
+                            )}
+
+                            {/* Submit */}
+                            <button
+                                type="submit"
+                                disabled={isLoading}
+                                className="w-full cursor-pointer rounded-md bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {isLoading ? 'logging...' : 'Login'}
+                            </button>
+
+                            <div className="border-t border-t-[1px] border-[var(--Palette-Color-040)] pt-[32px] text-center text-body-medium-2 text-[var(--Palette-Color-012)]">
+                                Don't have an account?
+                                <Link
+                                    to="/sign-up"
+                                    className="text-label-meduim text-[var(--Primary-Default)]"
+                                >
+                                    {' '}
+                                    Sign Up
+                                </Link>
+                            </div>
+                        </form>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
+
+        </>
     )
 }

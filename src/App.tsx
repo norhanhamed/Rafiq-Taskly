@@ -15,6 +15,8 @@ import ProtectedRoute from './Auth/ProtectedRoute'
 import { Toaster } from 'react-hot-toast'
 import Add from './Pages/Projects/Add'
 import Details from './Pages/Details'
+import ForgetPassword from './Auth/ForgetPassword/ForgetPassword'
+import ResetPassword from './Auth/ResetPassword/ResetPassword'
 
 function App() {
   const router = createBrowserRouter([
@@ -45,6 +47,9 @@ function App() {
     },
     { path: 'sign-up', element: <Signup /> },
     { path: 'login', element: <Login /> },
+    { path: 'ForgetPassword', element: <ForgetPassword /> }, 
+        { path: 'resetPassword', element: <ResetPassword /> },
+
   ])
 
   return (

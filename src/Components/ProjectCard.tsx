@@ -10,11 +10,14 @@ export default function ProjectCard({ projectInfo }) {
   const navigate = useNavigate()
   return (
     <>
-      <div  onClick={()=> {navigate('/epics')}}
-      className=" flex flex-col gap-4 rounded-2 cursor-pointer border-[1px] border-dashed border-[var(--Palette-Color-021)] p-[24px] bg-[var(--Background-Default)] ">
-        <div className="flex flex-col gap-2">
-          <h2 className="text-heading2-h3 text-[var(--Primary-Default)]">{name}</h2>
-          <div className="text-body-medium-2 text-[var(--Palette-Color-001) line-clamp-3 ">{description}</div>
+      <div
+        className=" flex flex-col gap-4 rounded-2 cursor-pointer border-[1px] border-dashed border-[var(--Palette-Color-021)] p-[24px] bg-[var(--Background-Default)] ">
+        <div className="flex flex-col gap-2">   {/* main content */}
+          <div className="flex flex-col" onClick={() => { navigate('/epics') }}>
+            <h2 className="text-heading2-h3 text-[var(--Primary-Default)]">{name}</h2>
+            <div className="text-body-medium-2 text-[var(--Palette-Color-001) line-clamp-3 ">{description}</div>
+          </div>
+          {/* nav links */}
           <ul className="flex pt-[10px] gap-[4px] overflow-hidden ">
             <li>
               <Link to='/epics'> <Epics /> </Link>
@@ -30,6 +33,7 @@ export default function ProjectCard({ projectInfo }) {
             </li>
           </ul>
         </div>
+        {/* created at */}
         <div className="flex justify-between border-t border-[var(--Palette-Color-016)] pt-4 pr-0" >
           <p className="text-caption uppercase text-[var(--Palette-Color-007)] " >Created at </p>
           <p className="text-[var(--Palette-Color-001)] text-body-medium ">

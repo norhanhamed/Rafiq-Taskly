@@ -51,7 +51,7 @@ function Sidebar() {
     { name: 'Collabse', Icon: TopArrow },
     { name: 'LogOut', path: 'login', Icon: TopArrow },
   ]
-
+// handleLogout API fun
   const handleLogout = async () => {
     const toastId = toast.loading('Logging out...')
 
