@@ -29,7 +29,8 @@ export default function ProjectCard({ projectInfo }) {
               <Link to='/members'><Members /> </Link>
             </li>
             <li>
-              <Link to='/edit'><Edit /> </Link>
+              <Link to={`/edit/%{projectInfo.id}`}
+              state={{projectname:projectInfo.name}}><Edit /> </Link>
             </li>
           </ul>
         </div>

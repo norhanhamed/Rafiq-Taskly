@@ -50,6 +50,8 @@ export default function Login() {
     const [showPassword, setShowPassword] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
     const [successMessage, setSuccessMessage] = useState('')
+    const [serverError, setServerError] = useState('')
+
     const navigate = useNavigate()
 
     // zodResolver
@@ -64,6 +66,7 @@ export default function Login() {
     // onSubmit
     const onSubmit = async (data: LoginFormValues) => {
         setIsLoading(true)
+        setServerError('')
         setSuccessMessage('')
 
         try {
@@ -78,45 +81,46 @@ export default function Login() {
         }
     }
 
-    const inputStyle =
-        'w-full rounded-[2px] border border-slate-200 bg-[var(--Palette-Color-002)] py-[14px] px-[16px] text-sm outline-none transition focus:border-blue-600 focus:ring-1 focus:ring-blue-600'
 
-    const labelStyle =
-        'mb-2 block text-caption text-[var(--Palette-Color-012)]'
 
-    const errorStyle = 'mt-1 text-xs text-red-500'
 
     return (
         <>
-            <div className='flex flex-col min-h-screen  bg-[var(--Background-Default-109)] '>
-                <div> <LogoComp /></div>
-                <div className="flex  items-center justify-center bg-slate-50 px-4 py-10">
-                    <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
-                        <h1 className="mb-2 text-center text-heading-h1 text-[var(--Primary-Default)]">
-                            Welcome Back
-                        </h1>
 
-                        <p className="mb-6 text-center text-body-medium-2 text-[var(--Palette-Color-012)]">
-                            Please enter your details to access your workspace
-                        </p>
+            <div className="flex flex-col h-screen  bg-[var(--Background-Default-109)]  ">
+                <div><LogoComp /></div>
+                <div className=" flex items-center justify-center  ">
+                    <form onSubmit={handleSubmit(onSubmit)}
+                        className='max-w-[512px] min-h-0] shadow-[0_24px_48px_0_#041B3C0F] rounded-[8px] p-[48px]  bg-[var(--Background-Default)]'
+                    >
+                        <div className='flex flex-col items-center justify-center gap-2 '>
+                            <h1 className="text-heading-h1 text-[var(--Primary-Default)]">
+                                Welcome Back
+                            </h1>
 
-                        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                            <p className="text-body-medium-2 text-[var(--Palette-Color-012)]">
+                                Please enter your details to access your workspace                            </p>
+                        </div>
+
+                        <div className='flex flex-col gap-[24px] pb-4  '>
+
+
                             {/* Email */}
                             <div>
-                                <label htmlFor="email" className={labelStyle}>
+                                <label htmlFor="email" className='text-caption text-[var(--Palette-Color-012)] '>
                                     Email
                                 </label>
 
                                 <input
                                     id="email"
                                     type="email"
-                                    placeholder="Enter your email"
-                                    className={inputStyle}
+                                    placeholder="yourname@company.com"
+                                    className='inputStyle'
                                     {...register('email')}
                                 />
 
                                 {errors.email && (
-                                    <p className={errorStyle}>
+                                    <p className='errorStyle'>
                                         {errors.email.message}
                                     </p>
                                 )}
@@ -124,7 +128,7 @@ export default function Login() {
 
                             {/* Password */}
                             <div>
-                                <label htmlFor="password" className={labelStyle}>
+                                <label htmlFor="password" className='text-caption text-[var(--Palette-Color-012)] '>
                                     Password
                                 </label>
 
@@ -133,7 +137,7 @@ export default function Login() {
                                         id="password"
                                         type={showPassword ? 'text' : 'password'}
                                         placeholder="Enter your password"
-                                        className={inputStyle}
+                                        className='inputStyle'
                                         {...register('password')}
                                     />
 
@@ -151,10 +155,11 @@ export default function Login() {
                                 </div>
 
                                 {errors.password && (
-                                    <p className={errorStyle}>
+                                    <p className='errorStyle'>
                                         {errors.password.message}
                                     </p>
                                 )}
+
                             </div>
 
                             <div className="flex items-center justify-between text-sm">
@@ -176,36 +181,49 @@ export default function Login() {
                                 </Link>
                             </div>
 
-                            {/* Success server message */}
-                            {successMessage && (
-                                <p className="rounded-md bg-green-50 p-3 text-sm text-green-700">
-                                    {successMessage}
-                                </p>
-                            )}
-
                             {/* Submit */}
                             <button
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full cursor-pointer rounded-md bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+                                className="cursor-pointer rounded-[8px] w-full h-[48px] bg-linear-to-r from-[#003D9B] to-[#0052CC]  text-label-large text-[var(--Background-Default)] "
                             >
                                 {isLoading ? 'logging...' : 'Login'}
                             </button>
 
-                            <div className="border-t border-t-[1px] border-[var(--Palette-Color-040)] pt-[32px] text-center text-body-medium-2 text-[var(--Palette-Color-012)]">
-                                Don't have an account?
-                                <Link
-                                    to="/sign-up"
-                                    className="text-label-meduim text-[var(--Primary-Default)]"
-                                >
-                                    {' '}
-                                    Sign Up
-                                </Link>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
+                        </div>
+
+                        <div className="pt-[32px] text-body-medium-2 text-[var(--Palette-Color-012)] flex gap-[3.99px] justify-center items-center ">
+                            Don't have an account?
+                            <Link to="/sign-up" className="text[var(--Primary-Default)] text-label-meduim">
+                                Sign Up
+                            </Link>
+                        </div>
+
+                        {/*  Error server massege */}
+                        {serverError && (
+                            <p className="rounded-md bg-red-50 p-3 text-sm text-red-600">
+                                {serverError}
+                            </p>
+                        )}
+
+                        {/* Success server massage */}
+                        {successMessage && (
+                            <p className="rounded-md bg-green-50 p-3 text-sm text-green-700">
+                                {successMessage}
+                            </p>
+                        )}
+
+
+
+                    </form>
+
+                </div >
+
+            </div >
+
+
+
+
 
         </>
     )

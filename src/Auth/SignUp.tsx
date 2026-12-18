@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, Watch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
     signupSchema,
@@ -9,6 +9,7 @@ import {
 import { Link, useNavigate } from 'react-router'
 import EyeOff from '../assets/icons/eye-off.svg?react'
 import Eye from '../assets/icons/eye.svg?react'
+import LogoComp from '../Components/LogoComp'
 
 
 // API signup Function
@@ -53,7 +54,7 @@ export default function Signup() {
     const navigate = useNavigate()
 
     // zodResolver
-    const { register, handleSubmit, formState: { errors }, } = useForm<SignupFormValues>({
+    const { register, watch, handleSubmit, formState: { errors }, } = useForm<SignupFormValues>({
         resolver: zodResolver(signupSchema),
     })
 
@@ -80,174 +81,209 @@ export default function Signup() {
         }
     }
 
-    const inputStyle =
-        'w-full rounded-[2px] border border-slate-200 bg-[var(--Palette-Color-002)] py-[14px] px-[16px] text-sm outline-none transition focus:border-blue-600 focus:ring-1 focus:ring-blue-600'
+    // password requiments indicator
+    const password = watch('password') || ''
 
-    const labelStyle =
-        'mb-2 block text-caption  text-[var(--Palette-Color-012)]'
-
-    const errorStyle = 'mt-1 text-xs text-red-500'
+    const passwordRequirements = [
+        {
+            label: 'At least 8 characters',
+            valid: password.length >= 8,
+        },
+        {
+            label: 'One uppercase, lowercase, and digit',
+            valid:
+                /[a-z]/.test(password) &&
+                /[A-Z]/.test(password) &&
+                /[0-9]/.test(password),
+        },
+        {
+            label: 'One special character',
+            valid: /[^A-Za-z0-9\s]/.test(password),
+        },
+    ]
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
-            <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
+        <div className="flex flex-col h-screen  bg-[var(--Background-Default-109)]  ">
+            <div><LogoComp /></div>
+            <div className=" flex items-center justify-center  ">
+                <form onSubmit={handleSubmit(onSubmit)}
+                    className='max-w-[512px] min-h-0] shadow-[0_24px_48px_0_#041B3C0F] rounded-[8px] p-[48px]  bg-[var(--Background-Default)]'
+                >
+                    <div className='flex flex-col items-center justify-center gap-2 '>
+                        <h1 className="text-heading-h1 text-[var(--Primary-Default)]">
+                            Create your workspace
+                        </h1>
 
-                <h1 className="mb-2 text-center text-heading-h1  text-[var(--Primary-Default)]">
-                    Create your workspace
-                </h1>
-
-                <p className="mb-6 text-center text-body-medium-2 text-[var(--Palette-Color-012)]">
-                    Join the editorial approach to task management.
-                </p>
-
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-
-                    {/* Name */}
-                    <div>
-                        <label htmlFor="name" className={labelStyle}>
-                            Name
-                        </label>
-
-                        <input
-                            id="name"
-                            type="text"
-                            placeholder="Enter your name"
-                            className={inputStyle}
-                            {...register('name')}
-                        />
-
-                        <p className="mt-1 text-xs text-slate-500">
-                            3-50 characters, letters only
+                        <p className="text-body-medium-2 text-[var(--Palette-Color-012)]">
+                            Join the editorial approach to task management.
                         </p>
-
-                        {errors.name && (
-                            <p className={errorStyle}>
-                                {errors.name.message}
-                            </p>
-                        )}
                     </div>
 
-                    {/* Email */}
-                    <div>
-                        <label htmlFor="email" className={labelStyle}>
-                            Email
-                        </label>
+                    <div className='flex flex-col gap-[24px] pb-4  '>
+                        {/* Name */}
+                        <div>
+                            <label htmlFor="name" className='text-caption text-[var(--Palette-Color-012)] '>
+                                Name
+                            </label>
 
-                        <input
-                            id="email"
-                            type="email"
-                            placeholder="Enter your email"
-                            className={inputStyle}
-                            {...register('email')}
-                        />
-
-                        {errors.email && (
-                            <p className={errorStyle}>
-                                {errors.email.message}
-                            </p>
-                        )}
-                    </div>
-
-                    {/* Job Title */}
-                    <div>
-                        <label htmlFor="jobTitle" className={labelStyle}>
-                            Job Title (Optional)
-                        </label>
-
-                        <input
-                            id="jobTitle"
-                            type="text"
-                            placeholder="Enter your job title"
-                            className={inputStyle}
-                            {...register('jobTitle')}
-                        />
-
-                        {errors.jobTitle && (
-                            <p className={errorStyle}>
-                                {errors.jobTitle.message}
-                            </p>
-                        )}
-                    </div>
-
-                    {/* Password */}
-                    <div>
-                        <label htmlFor="password" className={labelStyle}>
-                            Password
-                        </label>
-
-                        <div className="relative">
                             <input
-                                id="password"
-                                type={showPassword ? 'text' : 'password'}
-                                placeholder="Enter your password"
-                                className={inputStyle}
-                                {...register('password')}
+                                id="name"
+                                type="text"
+                                placeholder="Enter your name"
+                                className='inputStyle '
+                                {...register('name')}
                             />
 
-                            <button
-                                type="button"
-                                onClick={() => setShowPassword(!showPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-blue-700"
-                            >
-                                {showPassword ? (
-                                    <EyeOff className="w-5 h-5 text-gray-500" />
-                                ) : (
-                                    <Eye className="w-5 h-5 text-gray-500" />
-                                )}              </button>
-                        </div>
-
-                        {errors.password && (
-                            <p className={errorStyle}>
-                                {errors.password.message}
-                            </p>
-                        )}
-
-                        <div className="mt-3 rounded-md bg-indigo-50 p-3 text-xs text-slate-600">
-                            <p className="mb-2 font-medium">
-                                Password must contain:
+                            <p className="mt-1 text-xs text-slate-500">
+                                3-50 characters, letters only
                             </p>
 
-                            <ul className="list-inside list-disc space-y-1">
-                                <li>At least 8 characters</li>
-                                <li>One uppercase, lowercase, and one digit</li>
-                                <li>One special character</li>
-                            </ul>
+                            {errors.name && (
+                                <p className='errorStyle'>
+                                    {errors.name.message}
+                                </p>
+                            )}
                         </div>
-                    </div>
 
-                    {/* Confirm Password */}
-                    <div>
-                        <label htmlFor="confirmPassword" className={labelStyle}>
-                            Confirm Password
-                        </label>
+                        {/* Email */}
+                        <div>
+                            <label htmlFor="email" className='text-caption text-[var(--Palette-Color-012)] '>
+                                Email
+                            </label>
 
-                        <div className="relative">
                             <input
-                                id="confirmPassword"
-                                type={showConfirmPassword ? 'text' : 'password'}
-                                placeholder="Confirm your password"
-                                className={inputStyle}
-                                {...register('confirmPassword')}
+                                id="email"
+                                type="email"
+                                placeholder="yourname@company.com"
+                                className='inputStyle'
+                                {...register('email')}
                             />
 
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setShowConfirmPassword(!showConfirmPassword)
-                                }
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-blue-700"
-                            >
-                                {showConfirmPassword ?
-                                    <EyeOff className="w-5 h-5 text-gray-500" /> :
-                                    <Eye className="w-5 h-5 text-gray-500" />}
-                            </button>
+                            {errors.email && (
+                                <p className='errorStyle'>
+                                    {errors.email.message}
+                                </p>
+                            )}
                         </div>
 
-                        {errors.confirmPassword && (
-                            <p className={errorStyle}>
-                                {errors.confirmPassword.message}
-                            </p>
-                        )}
+                        {/* Job Title */}
+                        <div>
+                            <label htmlFor="jobTitle" className='text-caption text-[var(--Palette-Color-012)] '>
+                                Job Title (Optional)
+                            </label>
+
+                            <input
+                                id="jobTitle"
+                                type="text"
+                                placeholder=" Job Title (Optional)"
+                                className='inputStyle'
+                                {...register('jobTitle')}
+                            />
+
+                            {errors.jobTitle && (
+                                <p className='errorStyle'>
+                                    {errors.jobTitle.message}
+                                </p>
+                            )}
+                        </div>
+
+                        <div className='flex items-center gap-4  '>
+                            {/* Password */}
+                            <div>
+                                <label htmlFor="password" className='text-caption text-[var(--Palette-Color-012)] '>
+                                    Password
+                                </label>
+
+                                <div className="relative">
+                                    <input
+                                        id="password"
+                                        type={showPassword ? 'text' : 'password'}
+                                        placeholder="Enter your password"
+                                        className='inputStyle'
+                                        {...register('password')}
+                                    />
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-blue-700"
+                                    >
+                                        {showPassword ? (
+                                            <EyeOff className="w-5 h-5 text-gray-500" />
+                                        ) : (
+                                            <Eye className="w-5 h-5 text-gray-500" />
+                                        )}
+                                    </button>
+                                </div>
+
+                                {errors.password && (
+                                    <p className='errorStyle'>
+                                        {errors.password.message}
+                                    </p>
+                                )}
+
+                            </div>
+
+                            {/* Confirm Password */}
+                            <div>
+                                <label htmlFor="confirmPassword" className='text-caption text-[var(--Palette-Color-012)] '>
+                                    Confirm Password
+                                </label>
+
+                                <div className="relative">
+                                    <input
+                                        id="confirmPassword"
+                                        type={showConfirmPassword ? 'text' : 'password'}
+                                        placeholder="Confirm your password"
+                                        className='inputStyle'
+                                        {...register('confirmPassword')}
+                                    />
+
+                                </div>
+
+                                {errors.confirmPassword && (
+                                    <p className='errorStyle'>
+                                        {errors.confirmPassword.message}
+                                    </p>
+                                )}
+                            </div>
+
+                        </div>
+
+                        {/* passwordRequirements */}
+                        <div className="flex flex-col gap-[7.5px] bg-[var(--Palette-Color-017)] rounded-[8px] p-4">
+                            {passwordRequirements.map((item, index) => (
+                                <div key={index} className="flex items-center gap-2">
+                                    <input
+                                        type="radio"
+                                        checked={item.valid}
+                                        readOnly
+                                        className="accent-[var(--Palette-Color-020)]"
+                                    />
+
+                                    <p className="text-caption2 text-[var(--Palette-Color-001)]">
+                                        {item.label}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Submit */}
+                        <button
+                            type="submit"
+                            disabled={isLoading}
+                            className="cursor-pointer rounded-[8px] w-full h-[48px] bg-linear-to-r from-[#003D9B] to-[#0052CC]  text-label-large text-[var(--Background-Default)] "
+                        >
+                            {isLoading ? 'Creating account...' : 'Create Account'}
+                        </button>
+
+                    </div>
+
+                    <div className="pt-[32px] text-body-medium-2 text-[var(--Palette-Color-012)] flex gap-[3.99px] justify-center items-center ">
+                        Already have an account?{' '}
+                        <Link to="/login" className="text[var(--Primary-Default)] text-label-meduim">
+                            Log in
+                        </Link>
                     </div>
 
                     {/*  Error server massege */}
@@ -264,24 +300,14 @@ export default function Signup() {
                         </p>
                     )}
 
-                    {/* Submit */}
-                    <button
-                        type="submit"
-                        disabled={isLoading}
-                        className="cursor-pointer w-full rounded-md bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                        {isLoading ? 'Creating account...' : 'Create Account'}
-                    </button>
 
-                    <div className="text-center text-body-medium-2 text-[var(--Palette-Color-012)] border-t border-t-[1px] pt-[32px] border-[var(--Palette-Color-040)] ">
-                        Already have an account?{' '}
-                        <Link to="/login" className="text[var(--Primary-Default)] text-label-meduim">
-                            Log in
-                        </Link>
-                    </div>
 
                 </form>
-            </div>
-        </div>
+
+            </div >
+
+        </div >
     )
 }
+
+

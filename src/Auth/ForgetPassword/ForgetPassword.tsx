@@ -16,7 +16,7 @@ async function sendResetPasswordEmail(data: ForgetPasswordValues) {
     const redirectUrl = `${window.location.origin}/resetPassword`
 
     const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectUrl)}`,
+        `${import.meta.env.VITE_SUPABASE_URL}/auth/v1/recover?redirect_to=${(redirectUrl)}`,
         {
             method: 'POST',
             headers: {
@@ -93,12 +93,12 @@ export default function ForgetPassword() {
 
     return (
         <>
-            <div className='flex flex-col max-h-screen bg-[var(--Background-Default-109)] '>
+            <div className='flex flex-col min-h-screen bg-[var(--Background-Default-109)] '>
                 <div className="max-h-[84px]" > <LogoComp /></div>
                 <div className="flex flex-col p-[61px_16px]  flex items-center justify-center ">
                     <form onSubmit={handleSubmit(onSubmit)}
-                        className="flex flex-col w-[35%] gap-[24px]  bg-[var(--Background-Default)] rounded-[2px] border border-[var(--Palette-Color-006)] p-10  " >
-                        <div className=" flex flex-col gap-[7px]">
+                        className="flex flex-col md:w-[35%] gap-[24px]  bg-[var(--Background-Default)] rounded-[2px] border border-[var(--Palette-Color-006)] p-10  " >
+                        <div className=" flex flex-col text-center md:text-start gap-[7px]">
                             <h2 className="text-heading-h1 text-[var(--Primary-Default)] ">Forgot password?</h2>
                             <p className=" text-body-medium-2  text-[var(--Palette-Color-001)] ">No worries, we'll send you reset instructions.</p>
                         </div>

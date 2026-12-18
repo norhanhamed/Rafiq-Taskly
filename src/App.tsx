@@ -14,7 +14,7 @@ import ActiveProjects from './Pages/ActiveProjects'
 import ProtectedRoute from './Auth/ProtectedRoute'
 import { Toaster } from 'react-hot-toast'
 import Add from './Pages/Projects/Add'
-import Details from './Pages/Details'
+import Details from './Pages/Projects/Details'
 import ForgetPassword from './Auth/ForgetPassword/ForgetPassword'
 import ResetPassword from './Auth/ResetPassword/ResetPassword'
 
@@ -36,7 +36,7 @@ function App() {
             { path: 'statictics', element: <Statictics /> },
             { path: 'tasks', element: <Tasks /> },
             { path: 'members', element: <Member /> },
-            { path: 'edit', element: <Details /> },
+            { path: 'edit/:id', element: <Details /> },
 
             { path: 'epics', element: <Epics /> },
             { path: 'projects/add', element: <Add /> },

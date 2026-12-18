@@ -215,3 +215,19 @@
 
 
 }
+
+
+@layer components {
+  .inputStyle {
+    @apply w-full rounded-[4px]  p-[14px_16px] bg-[var(--Palette-Color-002)] text-body-large text-[var(--Palette-Color-007)]
+  }
+
+  .labelStyle {
+    @apply mb-2 block text-caption text-[var(--Palette-Color-012)]
+  }
+  .errorStyle{
+    @apply mt-1 text-xs text-red-500
+  }
+
+
+}
