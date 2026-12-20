@@ -1,5 +1,6 @@
 
-import { useState } from 'react'
+import { useState,useContext } from 'react'
+import { AuthContext } from '../Context/AuthContext'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
@@ -11,6 +12,17 @@ import EyeOff from '../assets/icons/eye-off.svg?react'
 import Eye from '../assets/icons/eye.svg?react'
 import Cookies from '../Utils/cookies'
 import LogoComp from '../Components/LogoComp'
+
+
+
+export default function Login() {
+    const [showPassword, setShowPassword] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
+    const [successMessage, setSuccessMessage] = useState('')
+    const [serverError, setServerError] = useState('')
+
+    const navigate = useNavigate()
+    const auth = useContext(AuthContext)
 
 // API login Function
 async function login(data: LoginFormValues) {
@@ -31,6 +43,14 @@ async function login(data: LoginFormValues) {
 
     const result = await response.json()
 
+auth?.setUser({
+    email: result.user.email,
+    name: result.user.user_metadata.name,
+    department: result.user.user_metadata.department || '',
+})
+
+
+
     if (!response.ok) {
         throw new Error(result.msg)
     }
@@ -45,14 +65,6 @@ async function login(data: LoginFormValues) {
 
     return result
 }
-
-export default function Login() {
-    const [showPassword, setShowPassword] = useState(false)
-    const [isLoading, setIsLoading] = useState(false)
-    const [successMessage, setSuccessMessage] = useState('')
-    const [serverError, setServerError] = useState('')
-
-    const navigate = useNavigate()
 
     // zodResolver
     const {
