@@ -1,5 +1,5 @@
 
-import { Link, NavLink, useNavigate, useLocation } from 'react-router'
+import { NavLink, useNavigate, useLocation } from 'react-router'
 import { useState, useContext } from 'react'
 import { SidebarContext } from '../Context/SidebarContext'
 
@@ -46,12 +46,13 @@ function Sidebar() {
         { name: 'Tasks', path: 'tasks', Icon: Tasks },
         { name: 'Member', path: 'members', Icon: Members },
         { name: 'Details', path: 'edit', Icon: Edit },
-      ]
+      ],
     },
     { name: 'Collabse', Icon: TopArrow },
     { name: 'LogOut', path: 'login', Icon: TopArrow },
   ]
-// handleLogout API fun
+
+  // Handle Logout API
   const handleLogout = async () => {
     const toastId = toast.loading('Logging out...')
 
@@ -77,16 +78,27 @@ function Sidebar() {
     >
       {/* Logo */}
       <div className="pb-[32px]">
-        <div className="flex gap-2 pr-2 pl-2">
-          <Logo className="hidden h-5 w-[18px] text-gray-500 md:block" />
-          {expand && <h1 className="pb-3 text-heading-h3">TASKLY</h1>}
+        <div className="flex items-center justify-between gap-2 pr-2 pl-2">
+          <div className="flex gap-2">
+            <Logo className="hidden h-5 w-[18px] text-gray-500 md:block" />
+            {expand && <h1 className="pb-3 text-heading-h3">TASKLY</h1>}
+          </div>
+
+          {/* Close Button - Mobile */}
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            className="text-xl text-gray-500 hover:text-white md:hidden"
+            aria-label="Close sidebar"
+          >
+            ✕
+          </button>
         </div>
       </div>
 
       {/* Sidebar Items */}
       <ul className="flex grow flex-col gap-4">
         {items.map(({ name, path, Icon, Children }) => {
-
           if (name === 'Active Projects' && !showActiveProjects) {
             return null
           }
@@ -129,7 +141,6 @@ function Sidebar() {
 
           return (
             <li key={name} className="flex flex-col gap-3">
-
               {/* Parent Item */}
               <NavLink
                 to={`/${path}`}
@@ -140,9 +151,10 @@ function Sidebar() {
                 }}
                 className={({ isActive }) =>
                   `group relative flex gap-3 rounded-md p-2
-                  ${isActive
-                    ? 'bg-[var(--Palette-Color-008)] text-white'
-                    : 'text-gray-500'
+                  ${
+                    isActive
+                      ? 'bg-[var(--Palette-Color-008)] text-white'
+                      : 'text-gray-500'
                   }`
                 }
               >
@@ -160,7 +172,8 @@ function Sidebar() {
               </NavLink>
 
               {/* Children */}
-              {Children && (expand || activeProjectsIsOpen) &&
+              {Children &&
+                (expand || activeProjectsIsOpen) &&
                 Children.map((child) => (
                   <NavLink
                     key={child.name}
@@ -168,17 +181,17 @@ function Sidebar() {
                     end
                     className={({ isActive }) =>
                       `group relative flex gap-3 rounded-md p-2
-        ${isActive
-                        ? 'bg-[var(--Palette-Color-008)] text-white'
-                        : 'text-gray-500'
+                      ${
+                        isActive
+                          ? 'bg-[var(--Palette-Color-008)] text-white'
+                          : 'text-gray-500'
                       }`
                     }
                   >
                     <child.Icon />
                     {expand && <span>{child.name}</span>}
                   </NavLink>
-                ))
-              }
+                ))}
             </li>
           )
         })}
