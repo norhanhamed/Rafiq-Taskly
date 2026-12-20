@@ -1,8 +1,14 @@
+
 import { Navigate, Outlet } from 'react-router'
-import Cookies from '../Utils/cookies'
+import { useContext } from 'react'
+import { AuthContext } from '../Context/AuthContext'
 
 export default function ProtectedRoute() {
-  const accessToken = Cookies.get('access_token')
+  const auth = useContext(AuthContext)
 
-  return accessToken ? <Outlet /> : <Navigate to="/login" replace />
+  if (auth?.loading) {
+    return <p>Loading...</p>
+  }
+
+  return auth?.user ? <Outlet /> : <Navigate to="/login" replace />
 }
