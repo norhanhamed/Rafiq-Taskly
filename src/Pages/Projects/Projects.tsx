@@ -64,41 +64,40 @@ export default function Projects() {
 
   return (
     <>
-      {isLoading ? (
+   
+    {isLoading ? (
 
-        // LOADING
-        <div className="flex flex-col gap-10 p-[32px]">
-
-          <div className="flex justify-between pr-0">
-            <div className="flex flex-col gap-1">
-              <h2 className="text-heading-h1 text-[var(--Primary-Default)]">
-                Projects
-              </h2>
-              <p className="text-body-large text [var(--Palette-Color-001)]">
-                Manage and curate your projects
-              </p>
-            </div>
-
-            <div className="bg-[var(--Palette-Color-017)] rounded-[12px] w-[209px] h-[40px]"></div>
+      // LOADING
+      <div className="flex flex-col gap-10 p-[32px]">
+        <div className="flex justify-between pr-0">
+          <div className="flex flex-col gap-1">
+            <h2 className="text-heading-h1 text-[var(--Primary-Default)]">
+              Projects
+            </h2>
+            <p className="text-body-large text-[var(--Palette-Color-001)]">
+              Manage and curate your projects
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-[24px]">
-            {Array.from({ length: projectsPerPage }).map((_, index) => (
-              <ProjectSkeleton key={index} />
-            ))}
-          </div>
-
+          <div className="bg-[var(--Palette-Color-017)] rounded-[12px] w-[209px] h-[40px]"></div>
         </div>
 
-      ) : projects.length === 0 ? (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-[24px]">
+          {Array.from({ length: projectsPerPage }).map((_, index) => (
+            <ProjectSkeleton key={index} />
+          ))}
+        </div>
+      </div>
 
-        // EMPTY PROJECTS
-        <EmptyProjects />
+    ) : projects.length === 0 ? (
 
-      ) : (
+      // EMPTY PROJECTS
+      <EmptyProjects />
 
-        // PROJECTS CONTENT
-        <div className="flex flex-col gap-10 p-[32px]">
+    ) : (
+
+      // PROJECTS CONTENT
+      <div className="flex flex-col gap-10 p-[32px]">
 
           <div className="flex justify-between pr-0">
             <div className="flex flex-col gap-1">
@@ -166,7 +165,9 @@ export default function Projects() {
           </div>
 
         </div>
-      )}
+    )}
+
+  
     </>
   );
 }
