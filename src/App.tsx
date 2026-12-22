@@ -19,6 +19,7 @@ import ForgetPassword from './Auth/ForgetPassword/ForgetPassword'
 import ResetPassword from './Auth/ResetPassword/ResetPassword'
 import ProjectDetails from './Pages/Projects/ProjectDetails'
 import { AuthProvider } from './Context/AuthContext'
+import AddEpics from './Pages/Epics/AddEpics'
 
 function App() {
   const router = createBrowserRouter([
@@ -40,8 +41,8 @@ function App() {
             { path: 'members', element: <Member /> },
             { path: 'edit', element: <Details /> },
             { path: 'edit/:id', element: <ProjectDetails /> },
-
             { path: 'epics', element: <Epics /> },
+{ path: 'projects/:projectId/addEpics', element: <AddEpics /> },
             { path: 'projects/add', element: <Add /> },
 
           ],
@@ -57,9 +58,9 @@ function App() {
 
   return (
     <>
-    <AuthProvider>
-      <Toaster position="top-right" />
-      <RouterProvider router={router} />
+      <AuthProvider>
+        <Toaster position="top-right" />
+        <RouterProvider router={router} />
       </AuthProvider>
     </>
   )
