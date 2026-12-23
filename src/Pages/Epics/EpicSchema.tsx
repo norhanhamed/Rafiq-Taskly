@@ -8,14 +8,14 @@ export const EpicSchema = z.object({
         .min(3, 'Epic title must be at least 3 characters.')
         .max(100, 'Maximum 100 characters.'),
 
-   description: z
+        deadline: z
     .string()
-    .trim()
-    .max(500, 'Maximum 500 characters.')
-    .optional(),
-    assignee_id: z.string().optional(),
-
-    deadline: z.string().optional(),
+    .optional()
+    .refine(
+        (date) => !date || date >= new Date().toISOString().split('T')[0],
+        'Deadline cannot be before today.'
+    ),
+ 
 })
 
 export type EpicFormValues = z.infer<typeof EpicSchema>

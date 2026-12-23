@@ -66,6 +66,7 @@ export default function AddEpics() {
             deadline: '',
         },
     })
+
     const description = watch('description') || ''
 
 
@@ -75,6 +76,7 @@ export default function AddEpics() {
     const navigate = useNavigate()
     const { projectId } = useParams()
 
+    //onSubmit
     const onSubmit: SubmitHandler<EpicFormValues> = async (data) => {
         setIsLoading(true)
         setError('')
@@ -87,7 +89,7 @@ export default function AddEpics() {
             await addEpic(data, projectId)
 
             toast.success('Epic created successfully')
-            navigate('/epics')
+            navigate(`/projects/${projectId}/epics`)
 
         } catch (error) {
             if (error instanceof Error) {
@@ -127,15 +129,14 @@ export default function AddEpics() {
                     <div className='rounded-[8px] border border-[var(--Palette-Color-016)] shadow-[0_24px_48px_-12px_#041B3C0F] pt-2 pb-4 '>
                         <form onSubmit={handleSubmit(onSubmit)}
                             className="p-[32px] flex flex-col gap-[32px]">
+                            {/* Title && Input*/}
                             <div className="grid grid-cols-[1fr_3fr] grid-rows-1 gap-6">
-
                                 {/* Title */}
                                 <div className="col-start-1 col-span-1 ">
                                     <label htmlFor="title" className="text-caption text-[#434654]">
                                         TITLE <span className="text-[#BA1A1A]">*</span>
                                     </label>
                                 </div>
-
                                 {/* Input */}
                                 <div className="col-start-2 col-span-1 min-w-0">
                                     <input
@@ -154,9 +155,8 @@ export default function AddEpics() {
                                 </div>
 
                             </div>
-
+                            {/* Description  && Textarea*/}
                             <div className="grid grid-cols-[1fr_3fr] grid-rows-1 gap-6">
-
                                 {/* Description */}
                                 <div className="col-start-1 col-span-1">
                                     <div className="flex flex-col gap-1">
@@ -169,7 +169,6 @@ export default function AddEpics() {
                                         </span>
                                     </div>
                                 </div>
-
 
                                 {/* Textarea */}
                                 <textarea
@@ -187,8 +186,9 @@ export default function AddEpics() {
                                 )}
 
                             </div>
-
+                            {/* Assignee select  && Deadline*/}
                             <div className='flex p-8 gap-8  ' >
+                                {/* Assignee select */}
                                 <div className='flex flex-col gap-4 w-1/2'>
                                     <label
                                         htmlFor="assignee"
@@ -206,6 +206,7 @@ export default function AddEpics() {
 
                                     </select>
                                 </div>
+                                {/* Deadline */}
                                 <div className="flex flex-col gap-4 w-1/2">
                                     <label htmlFor="deadline" className="text-caption text-[var(--Palette-Color-001)]">
                                         Deadline
@@ -217,10 +218,20 @@ export default function AddEpics() {
                                         {...register('deadline')}
                                         className="rounded-[4px] h-[48px] px-4 bg-[var(--Palette-Color-002)] text-body-large text-[var(--Primary-Default)]"
                                     />
+                                    {errors.deadline && (
+                                        <p className={errorStyle}>
+                                            {errors.deadline.message}
+                                        </p>
+                                    )}
                                 </div>
                             </div>
+                            {/* submit buttons */}
                             <div className='flex gap-4 justify-end  border-t-[1px] pt-8 border-[var(--Palette-Color-016 )]'>
-                                <button className='p-[12px_32px] text-[var(--Palette-Color-012)] text-body-medium3' >Cancel</button>
+
+                                <button type="button"
+                                    onClick={() => navigate(`/project/${projectId}/epics`)}
+                                    className='p-[12px_32px] text-[var(--Palette-Color-012)] text-body-medium3' >Cancel</button>
+
                                 <button type='submit'
                                     disabled={isLoading}
                                     className='cursor-pointer p-[12px_40px] rounded-[4px] bg-linear-to-r from-[#003D9B] to-[#0052CC] text-body-medium3 text-[var(--Background-Default)]'
