@@ -24,6 +24,7 @@ export default function Epics() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isError, setIsError] = useState(false);
 
   const { projectId } = useParams();
 

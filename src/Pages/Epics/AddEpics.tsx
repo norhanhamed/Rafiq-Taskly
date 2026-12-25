@@ -48,8 +48,6 @@ async function addEpic(data: EpicFormValues, projectId: string) {
 
 
 export default function AddEpics() {
-    // const { projectId } = useParams()
-
     const errorStyle = 'mt-1 text-xs text-red-500'
 
     const {
@@ -68,7 +66,6 @@ export default function AddEpics() {
     })
 
     const description = watch('description') || ''
-
 
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState('')
@@ -104,41 +101,50 @@ export default function AddEpics() {
 
     return (
         <>
-            <div className='p-[75px_64px] '>
-                <div className='p-[10_6] flex flex-col gap-[32px]'>
-                    <div className='flex gap-[8px]'>
+            <div className='p-[75px_64px] max-md:p-4'>
+                <div className='p-[10_6] flex flex-col gap-[32px] max-md:gap-6'>
+
+                    <div className='flex gap-[8px] max-md:hidden'>
                         <p className='text-label-meduim2 text-[var(--Palette-Color-008)]'>Projects</p>
-                        <span> < ArrowIcon /></span>
+                        <span><ArrowIcon /></span>
 
-                        <p className='text-label-meduim2 text-[var(--Palette-Color-008)]'> Project Alpha</p>
-                        <span> < ArrowIcon /></span>
+                        <p className='text-label-meduim2 text-[var(--Palette-Color-008)]'>Project Alpha</p>
+                        <span><ArrowIcon /></span>
 
-                        <p className='text-label-meduim2 text-[var(--Palette-Color-008)]'> Epics</p>
-                        <span> < ArrowIcon /></span>
+                        <p className='text-label-meduim2 text-[var(--Palette-Color-008)]'>Epics</p>
+                        <span><ArrowIcon /></span>
 
-                        <p className='text-label-meduim2 text-[var(--Primary-Default)]'> New Epic</p>
-
+                        <p className='text-label-meduim2 text-[var(--Primary-Default)]'>New Epic</p>
                     </div>
 
-                    <div className='flex flex-col gap-[8px] '>
+                    <div className='flex flex-col gap-[8px]'>
                         <h2 className='text-body-display-meduim text-[var(--Primary-Default)]'>Create New Epic</h2>
-                        <p className='text-body-large max-w-[512px] text-[var(--Palette-Color-001)]'>Define a major project phase or high-level milestone to group
-                            related tasks and track architectural progress.</p>
+
+                        <p className='text-body-large max-w-[512px] max-md:max-w-full text-[var(--Palette-Color-001)]'>
+                            Define a major project phase or high-level milestone to group
+                            related tasks and track architectural progress.
+                        </p>
                     </div>
 
-                    <div className='rounded-[8px] border border-[var(--Palette-Color-016)] shadow-[0_24px_48px_-12px_#041B3C0F] pt-2 pb-4 '>
-                        <form onSubmit={handleSubmit(onSubmit)}
-                            className="p-[32px] flex flex-col gap-[32px]">
+                    <div className='rounded-[8px] border border-[var(--Palette-Color-016)] shadow-[0_24px_48px_-12px_#041B3C0F] pt-2 pb-4'>
+
+                        <form
+                            onSubmit={handleSubmit(onSubmit)}
+                            className="p-[32px] max-md:p-4 flex flex-col gap-[32px] max-md:gap-6"
+                        >
+
                             {/* Title && Input*/}
-                            <div className="grid grid-cols-[1fr_3fr] grid-rows-1 gap-6">
+                            <div className="grid grid-cols-[1fr_3fr] max-md:grid-cols-1 grid-rows-1 gap-6 max-md:gap-2">
+
                                 {/* Title */}
-                                <div className="col-start-1 col-span-1 ">
+                                <div className="col-start-1 col-span-1">
                                     <label htmlFor="title" className="text-caption text-[#434654]">
                                         TITLE <span className="text-[#BA1A1A]">*</span>
                                     </label>
                                 </div>
+
                                 {/* Input */}
-                                <div className="col-start-2 col-span-1 min-w-0">
+                                <div className="col-start-2 max-md:col-start-1 col-span-1 min-w-0">
                                     <input
                                         type="text"
                                         id="title"
@@ -146,17 +152,19 @@ export default function AddEpics() {
                                         placeholder="e.g. Structural Foundation Phase"
                                         className="w-full rounded-[4px] p-[14px_16px] text-body-large text-[var(--Palette-Color-028)] bg-[var(--Palette-Color-002)]"
                                     />
+
                                     {errors.title && (
                                         <p className={errorStyle}>
                                             {errors.title.message}
                                         </p>
                                     )}
-
                                 </div>
 
                             </div>
-                            {/* Description  && Textarea*/}
-                            <div className="grid grid-cols-[1fr_3fr] grid-rows-1 gap-6">
+
+                            {/* Description && Textarea*/}
+                            <div className="grid grid-cols-[1fr_3fr] max-md:grid-cols-1 grid-rows-1 gap-6 max-md:gap-2">
+
                                 {/* Description */}
                                 <div className="col-start-1 col-span-1">
                                     <div className="flex flex-col gap-1">
@@ -171,25 +179,29 @@ export default function AddEpics() {
                                 </div>
 
                                 {/* Textarea */}
-                                <textarea
-                                    id="description"
-                                    maxLength={500}
-                                    {...register('description')}
-                                    placeholder="Describe the scope and objectives of this epic..."
-                                    className="w-full min-h-[120px] rounded-[4px] p-[12px_16px] text-body-large text-[var(--Palette-Color-028)] bg-[var(--Palette-Color-002)] resize-none"
-                                />
+                                <div className="col-start-2 max-md:col-start-1 col-span-1 min-w-0">
+                                    <textarea
+                                        id="description"
+                                        maxLength={500}
+                                        {...register('description')}
+                                        placeholder="Describe the scope and objectives of this epic..."
+                                        className="w-full min-h-[120px] rounded-[4px] p-[12px_16px] text-body-large text-[var(--Palette-Color-028)] bg-[var(--Palette-Color-002)] resize-none"
+                                    />
 
-                                {errors.description && (
-                                    <p className={errorStyle}>
-                                        {errors.description.message}
-                                    </p>
-                                )}
+                                    {errors.description && (
+                                        <p className={errorStyle}>
+                                            {errors.description.message}
+                                        </p>
+                                    )}
+                                </div>
 
                             </div>
-                            {/* Assignee select  && Deadline*/}
-                            <div className='flex p-8 gap-8  ' >
+
+                            {/* Assignee select && Deadline*/}
+                            <div className='flex p-8 gap-8 max-md:flex-col max-md:p-0 max-md:gap-6'>
+
                                 {/* Assignee select */}
-                                <div className='flex flex-col gap-4 w-1/2'>
+                                <div className='flex flex-col gap-4 w-1/2 max-md:w-full'>
                                     <label
                                         htmlFor="assignee"
                                         className='text-caption text-[var(--Palette-Color-001)]'
@@ -203,11 +215,11 @@ export default function AddEpics() {
                                         className='rounded-[4px] h-[48px] bg-[var(--Palette-Color-002)] text-body-large text-[var(--Primary-Default)]'
                                     >
                                         <option value="">Select a member...</option>
-
                                     </select>
                                 </div>
+
                                 {/* Deadline */}
-                                <div className="flex flex-col gap-4 w-1/2">
+                                <div className="flex flex-col gap-4 w-1/2 max-md:w-full">
                                     <label htmlFor="deadline" className="text-caption text-[var(--Palette-Color-001)]">
                                         Deadline
                                     </label>
@@ -218,28 +230,37 @@ export default function AddEpics() {
                                         {...register('deadline')}
                                         className="rounded-[4px] h-[48px] px-4 bg-[var(--Palette-Color-002)] text-body-large text-[var(--Primary-Default)]"
                                     />
+
                                     {errors.deadline && (
                                         <p className={errorStyle}>
                                             {errors.deadline.message}
                                         </p>
                                     )}
                                 </div>
+
                             </div>
+
                             {/* submit buttons */}
-                            <div className='flex gap-4 justify-end  border-t-[1px] pt-8 border-[var(--Palette-Color-016 )]'>
+                            <div className='flex gap-4 justify-end border-t-[1px] pt-8 border-[var(--Palette-Color-016 )] max-md:flex-col-reverse max-md:gap-2'>
 
-                                <button type="button"
+                                <button
+                                    type="button"
                                     onClick={() => navigate(`/project/${projectId}/epics`)}
-                                    className='p-[12px_32px] text-[var(--Palette-Color-012)] text-body-medium3' >Cancel</button>
+                                    className='p-[12px_32px] text-[var(--Palette-Color-012)] text-body-medium3 max-md:w-full'
+                                >
+                                    Cancel
+                                </button>
 
-                                <button type='submit'
+                                <button
+                                    type='submit'
                                     disabled={isLoading}
-                                    className='cursor-pointer p-[12px_40px] rounded-[4px] bg-linear-to-r from-[#003D9B] to-[#0052CC] text-body-medium3 text-[var(--Background-Default)]'
+                                    className='cursor-pointer p-[12px_40px] rounded-[4px] bg-linear-to-r from-[#003D9B] to-[#0052CC] text-body-medium3 text-[var(--Background-Default)] max-md:w-full'
                                 >
                                     {isLoading ? 'Creating...' : 'Create Epic'}
-
                                 </button>
+
                             </div>
+
                             {error && (
                                 <p className="text-sm text-red-500">
                                     {error}
@@ -247,14 +268,10 @@ export default function AddEpics() {
                             )}
 
                         </form>
-
-
-
                     </div>
 
                 </div>
             </div>
-
         </>
     )
 }
