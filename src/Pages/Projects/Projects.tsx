@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Cookies from "../../Utils/cookies";
 import ProjectCard from "../../Components/ProjectCard";
 import { useNavigate } from "react-router";
@@ -11,11 +11,13 @@ export default function Projects() {
 
   const [projects, setProjects] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  
   const navigate = useNavigate();
 
   // PAGINATION
   const [currentPage, setCurrentPage] = useState(1);
   const projectsPerPage = 5;
+  const [visibleProjects, setVisibleProjects] = useState(5);
   const lastProjectIndex = currentPage * projectsPerPage;
   const firstProjectIndex = lastProjectIndex - projectsPerPage;
 
@@ -24,6 +26,8 @@ export default function Projects() {
     lastProjectIndex
   );
 
+  const mobileProjects = projects.slice(0, visibleProjects);
+  const observerRef = useRef(null);
   const totalPages = Math.ceil(projects.length / projectsPerPage);
 
   // GetAllProjects API fun
@@ -59,10 +63,31 @@ export default function Projects() {
   }
 
   useEffect(() => {
-    GetAllProjects();
-  }, []);
+  GetAllProjects();
+}, []);
+useEffect(() => {
+  if (isLoading || projects.length === 0) return;
 
-  return (
+  const observer = new IntersectionObserver((entries) => {
+    if (
+      entries[0].isIntersecting &&
+      visibleProjects < projects.length
+    ) {
+      setVisibleProjects((prev) =>
+        Math.min(prev + 5, projects.length)
+      );
+    }
+  });
+
+  if (observerRef.current) {
+    observer.observe(observerRef.current);
+  }
+
+  return () => observer.disconnect();
+
+}, [isLoading, projects.length, visibleProjects]);
+
+return (
     <>
    
     {isLoading ? (
@@ -124,15 +149,33 @@ export default function Projects() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-[24px]">
 
-            {currentProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                projectInfo={project}
-              />
-            ))}
+   {/* Desktop Projects */}
+<div className="hidden lg:contents">
+  {currentProjects.map((project) => (
+    <ProjectCard
+      key={project.id}
+      projectInfo={project}
+    />
+  ))}
+</div>
+
+{/* Mobile Projects */}
+<div className="lg:hidden contents">
+  {mobileProjects.map((project) => (
+    <ProjectCard
+      key={project.id}
+      projectInfo={project}
+    />
+  ))}
+</div>
+
+<div
+  ref={observerRef}
+  className="lg:hidden col-span-full h-2"
+></div>
 
             {/* Add project Card */}
-            <div className="cursor-pointer flex flex-col items-center justify-center p-6 rounded-2 border-[2px] border-dashed border-[var(--Palette-Color-021)] bg-[var(--Background-Default)]">
+            <div className="hidden lg:flex  cursor-pointer flex flex-col items-center justify-center p-6 rounded-2 border-[2px] border-dashed border-[var(--Palette-Color-021)] bg-[var(--Background-Default)]">
               <div className="flex flex-col gap-4 items-center justify-center">
                 <Download onClick={() => navigate('/projects/add')} />
                 <p className="text-body-medium3 text-[var(--Palette-Color-001)]">
@@ -144,7 +187,7 @@ export default function Projects() {
           </div>
 
           {/* PAGINATION */}
-          <div className="flex justify-center items-center gap-4">
+          <div className="hidden lg:flex justify-center items-center gap-4">
             <button
               disabled={currentPage === 1}
               onClick={() => setCurrentPage(currentPage - 1)}
