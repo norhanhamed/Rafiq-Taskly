@@ -13,14 +13,14 @@ export default function ProjectCard({ projectInfo }) {
       <div
         className=" flex flex-col gap-4 rounded-2 cursor-pointer border-[1px] border-dashed border-[var(--Palette-Color-021)] p-[24px] bg-[var(--Background-Default)] ">
         <div className="flex flex-col gap-2">   {/* main content */}
-          <div className="flex flex-col" onClick={() => { navigate('/epics') }}>
+          <div className="flex flex-col" onClick={() => { navigate(`/projects/${projectInfo.id}/epics`) }}>
             <h2 className="text-heading2-h3 text-[var(--Primary-Default)]">{name}</h2>
             <div className="text-body-medium-2 text-[var(--Palette-Color-001) line-clamp-3 ">{description}</div>
           </div>
           {/* nav links */}
           <ul className="flex pt-[10px] gap-[4px] overflow-hidden ">
             <li>
-              <Link to={`/projects/${projectInfo.id}/epics`}> <Epics /> </Link>
+              <Link  to={`/projects/${projectInfo.id}/epics`}> <Epics /> </Link>
             </li>
             <li>
               <Link to='/tasks'><Tasks /></Link>
