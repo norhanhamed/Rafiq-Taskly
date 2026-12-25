@@ -5,6 +5,10 @@ import User from '../../assets/icons/User.svg?react'
 import Search from '../../assets/icons/Search.svg?react'
 import Calender from '../../assets/icons/Calender.svg?react'
 import ArrowIcon from '../../assets/icons/ArrowIcon.svg?react'
+import EmptyEpics from './EmptyEpics';
+import EpicsSkeleton from './EpicsSkeleton';
+import EpicsError from './EpicsError';
+
 type Epic = {
   id: string;
   project_id: string;
@@ -23,51 +27,62 @@ export default function Epics() {
 
   const { projectId } = useParams();
 
-  async function GetAllEpics(search = '') {
-    try {
-      const access_token = Cookies.get('access_token');
+ async function GetAllEpics(search = '') {
+  setIsLoading(true);
+  setIsError(false);
 
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/epics?project_id=eq.${projectId}&title=ilike.*${search}*&limit=9&offset=0`,
-        {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${access_token}`,
-            Prefer: 'count=exact'
-          }
+  try {
+    const access_token = Cookies.get('access_token');
+
+    const response = await fetch(
+      `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/epics?project_id=eq.${projectId}&title=ilike.*${search}*&limit=9&offset=0`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${access_token}`,
+          Prefer: 'count=exact'
         }
-      );
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch epics');
       }
+    );
 
-      const data = await response.json();
-      setEpics(data);
-      console.log(data);
-
-    } catch (error) {
-      console.error(error);
-
-    } finally {
-      setIsLoading(false);
+    if (!response.ok) {
+      throw new Error('Failed to fetch epics');
     }
+
+    const data = await response.json();
+    setEpics(data);
+
+  } catch (error) {
+    console.error(error);
+    setIsError(true);
+
+  } finally {
+    setIsLoading(false);
   }
+}
 
-  useEffect(() => {
-    GetAllEpics(searchQuery);
-  }, [searchQuery]);
-
+ useEffect(() => {
+  GetAllEpics(searchQuery);
+}, [searchQuery, projectId]);
   return (
     <>
+
+ {isLoading ? (
+      <EpicsSkeleton />
+    ) : isError ? (
+      <EpicsError onRetry={() => GetAllEpics(searchQuery)} />
+    ) : epics.length === 0 ? (
+      <EmptyEpics />
+    ) : (
+
       <div className="flex flex-col gap-10 p-8">
 
         <div className='flex justify-between '>
           <div className='flex flex-col justify-between gap-4' >
 
-            <div className='hidden md:block flex justify-between items-center gap-2' >
+            <div className=' hidden md:flex justify-between items-center gap-2' >
               <span className='text-[var(--Palette-Color-008)] text-label-meduim2 '>PROJECTS</span>
               <ArrowIcon />
               <span className='text-[var(--Palette-Color-008)] text-label-meduim2 '>Rafiq</span>
@@ -95,15 +110,15 @@ export default function Epics() {
                 className="p-[9px_12px_10px] outline-0 border-0 min-w-[300px] text-body-medium-2"
               />
             </div>
-           <button
-  onClick={() => navigate(`/projects/${projectId}/addEpics`)}
-  className='rounded-[4px] p-[12px_24px] flex gap-2 items-center bg-linear-to-br from-[#003D9B] to-[#0052CC] 
+            <button
+              onClick={() => navigate(`/projects/${projectId}/addEpics`)}
+              className='rounded-[4px] p-[12px_24px] flex gap-2 items-center bg-linear-to-br from-[#003D9B] to-[#0052CC] 
   cursor-pointer text-label-large text-[var(--Background-Default)]
-  max-md:fixed max-md:bottom-6 max-md:right-6 max-md:z-50 max-md:size-14 max-md:p-0 max-md:justify-center'
->
-  <span> + </span>
-  <span className="max-md:hidden">Add Epic</span>
-</button>
+  max-md:fixed max-md:bottom-6 max-md:right-6 max-md:z-50 max-md:size-14  max-md:p-0 max-md:justify-center'
+            >
+              <span> + </span>
+              <span className="max-md:hidden">Add Epic</span>
+            </button>
           </div>
 
         </div>
@@ -150,6 +165,9 @@ export default function Epics() {
         </div>
 
       </div>
+       )
+    }
     </>
+   
   );
 }
