@@ -20,7 +20,7 @@ export default function ProjectCard({ projectInfo }) {
           {/* nav links */}
           <ul className="flex pt-[10px] gap-[4px] overflow-hidden ">
             <li>
-              <Link to={`/projects/${projectInfo.id}/addEpics`}> <Epics /> </Link>
+              <Link to={`/projects/${projectInfo.id}/epics`}> <Epics /> </Link>
             </li>
             <li>
               <Link to='/tasks'><Tasks /></Link>

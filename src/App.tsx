@@ -41,7 +41,6 @@ function App() {
             { path: 'members', element: <Member /> },
             { path: 'edit', element: <Details /> },
             { path: 'edit/:id', element: <ProjectDetails /> },
-            // { path: 'epics', element: <Epics /> },
             { path: 'projects/:projectId/addEpics', element: <AddEpics /> },
             { path: 'projects/:projectId/epics', element: <Epics /> },
             { path: 'projects/add', element: <Add /> },
